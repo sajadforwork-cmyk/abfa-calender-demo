@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تقویم محتوایی ۱۴۰۵ آبفای کرمان</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root { direction: rtl; color-scheme: light; }
+        .app-container, .modal-overlay { font-family: var(--font); }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --primary: #0b4f6c; --primary-light: #1f7a8c; --primary-dark: #06283d;
+            --accent: #4ecdc4; --danger: #d32f2f; --success: #2e7d32; --success-light: #66bb6a;
+            --bg-gradient: linear-gradient(145deg, #e8f4fd 0%, #d0e8f7 50%, #c2e0f4 100%);
+            --shadow: 0 20px 40px -12px rgba(0, 60, 100, 0.35);
+            --shadow-sm: 0 6px 16px -8px rgba(0, 60, 100, 0.2);
+            --font: 'Vazirmatn', 'Tahoma', 'Segoe UI', sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font); background: var(--bg-gradient); background-attachment: fixed;
+            min-height: 100vh; padding-top: 24px; padding-bottom: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column;
+            align-items: center; color: #1e2b3c; position: relative; overflow-x: hidden;
+        }
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image: radial-gradient(circle at 10% 20%, rgba(78, 205, 196, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(31, 122, 140, 0.06) 0%, transparent 30%),
+                radial-gradient(circle at 30% 90%, rgba(11, 79, 108, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 70% 10%, rgba(78, 205, 196, 0.07) 0%, transparent 30%);
+            pointer-events: none; z-index: 0;
+        }
+        .app-container {
+            max-width: 1200px; width: 100%; background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px; padding: 32px 28px 28px; box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6); position: relative; z-index: 1; margin-bottom: 24px;
+        }
+        .header-section { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; flex-wrap: wrap; }
+        .logo-icon { font-size: 2.2rem; line-height: 1; filter: drop-shadow(0 4px 8px rgba(11, 79, 108, 0.25)); }
+        h1 { font-size: 1.9rem; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; line-height: 1.3; }
+        h1 span { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; font-size: 0.8rem; font-weight: 600; padding: 6px 18px; border-radius: 60px; box-shadow: 0 6px 14px -6px var(--primary); }
+        .subhead { font-size: 0.95rem; color: #2a5a7a; margin-bottom: 28px; border-right: 4px solid var(--accent); padding: 6px 16px 6px 0; background: linear-gradient(90deg, transparent, rgba(78, 205, 196, 0.08)); border-radius: 0 12px 12px 0; font-weight: 500; }
+        .month-strip { display: flex; flex-wrap: nowrap; gap: 10px; justify-content: flex-start; margin-bottom: 28px; overflow-x: auto; padding: 6px 4px 14px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+        .month-strip::-webkit-scrollbar { height: 4px; }
+        .month-strip::-webkit-scrollbar-thumb { background: #a0c0da; border-radius: 10px; }
+        .month-btn { background: #ffffffcc; border: 1.5px solid #c2d9ea; color: #17445c; padding: 10px 20px; border-radius: 60px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); white-space: nowrap; font-family: var(--font); flex-shrink: 0; }
+        .month-btn:hover { background: #e4f0fc; border-color: #7fb2d6; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .month-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border-color: var(--primary); box-shadow: 0 8px 20px -8px var(--primary); transform: translateY(-2px) scale(1.02); }
+        .calendar-wrapper { padding-bottom: 6px; border-radius: 24px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+        .day-header { text-align: center; font-weight: 800; font-size: 0.8rem; color: #1a4a64; padding: 14px 0 8px; background: linear-gradient(180deg, #e2eef8, #d8e8f4); border-radius: 14px; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.5); }
+        .day-cell { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(8px); border-radius: 18px; padding: 10px 8px 8px; min-height: 120px; border: 1px solid rgba(210, 226, 240, 0.8); display: flex; flex-direction: column; transition: all 0.2s ease; position: relative; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02); cursor: pointer; user-select: none; }
+        .day-cell:hover { border-color: #7fb2d6; background: #f4fbff; transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(11, 79, 108, 0.2); }
+        .day-cell:active { transform: scale(0.985); }
+        .day-cell.empty { background: transparent; border: 1.5px dashed #c2d6e6; box-shadow: none; opacity: 0.5; cursor: default; }
+        .day-cell.empty:hover { transform: none; background: transparent; border-color: #c2d6e6; box-shadow: none; }
+        .day-number { font-weight: 800; font-size: 1.05rem; color: var(--primary); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px; border-bottom: 1px dashed rgba(42, 127, 170, 0.2); }
+        .day-number small { font-weight: 400; font-size: 0.6rem; color: #648aa8; background: #e8f2fc; padding: 1px 8px; border-radius: 20px; }
+        .event-list { list-style: none; font-size: 0.7rem; line-height: 1.5; color: #1d3b52; flex: 1; overflow-y: auto; max-height: 92px; padding-left: 2px; scrollbar-width: thin; display: flex; flex-direction: column; gap: 3px; }
+        .event-list::-webkit-scrollbar { width: 3px; }
+        .event-list::-webkit-scrollbar-thumb { background: #a0c0da; border-radius: 10px; }
+        .event-list li { background: #eef7fe; padding: 4px 8px 4px 6px; border-radius: 10px; border-right: 4px solid #2a7faa; word-break: break-word; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .event-list li.national { border-right-color: #b13e3e; background: #fdf0f0; }
+        .event-list li.water { border-right-color: #1f7a8c; background: #e6f5f7; }
+        .event-list li.kerman { border-right-color: #c47e1a; background: #fff6e8; }
+        .event-list li .ev-text { flex: 1 1 auto; min-width: 0; }
+
+        /* ✅ Confirmed (green) */
+        .event-list li.confirmed {
+            background: linear-gradient(135deg, #dff2e0, #c8e6c9) !important;
+            border-right-color: var(--success) !important;
+            color: #1b5e20;
+            font-weight: 800;
+        }
+        .event-list li.confirmed .ev-text::before {
+            content: '✓ ';
+            color: var(--success);
+            font-weight: 900;
+            font-size: 1em;
+        }
+
+        /* Badge styles in calendar cell */
+        .ev-badge-pending {
+            display: inline-block; font-size: 0.58rem; padding: 1px 6px; border-radius: 8px;
+            background: #fce4e4; color: #b13e3e; font-weight: 800; flex-shrink: 0;
+            border: 1px solid #f5c6c6;
+        }
+        .ev-badge-complete {
+            display: inline-block; font-size: 0.58rem; padding: 1px 6px; border-radius: 8px;
+            background: #c8e6c9; color: #1b5e20; font-weight: 800; flex-shrink: 0;
+            border: 1px solid #a5d6a7;
+        }
+
+        .legend { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 20px; font-size: 0.78rem; color: #2a4a64; font-weight: 600; padding: 12px 8px 0; }
+        .legend-dot { display: inline-block; width: 14px; height: 14px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
+        .dot-national { background: #b13e3e; } .dot-water { background: #1f7a8c; } .dot-kerman { background: #c47e1a; }
+        .dot-done { background: linear-gradient(135deg, #66bb6a, #2e7d32); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 0.6rem; font-weight: 900; width: 16px; height: 16px; border-radius: 50%; }
+        .hint { font-size: 0.78rem; color: #4a6f8a; margin-top: 18px; background: linear-gradient(90deg, #e9f2fa, #f0f9ff); padding: 11px 20px; border-radius: 40px; display: inline-block; border-right: 4px solid var(--accent); font-weight: 500; }
+        .footer-actions { margin-top: 16px; display: flex; justify-content: flex-end; }
+        .btn { border: none; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 12px 28px; border-radius: 60px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); font-family: var(--font); box-shadow: 0 8px 20px -8px var(--primary); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px var(--primary-dark); }
+        .btn:active { transform: translateY(0); }
+        .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); box-shadow: none; }
+        .btn-outline:hover { background: rgba(11, 79, 108, 0.06); box-shadow: none; }
+        .btn-sm { padding: 8px 18px; font-size: 0.8rem; }
+
+        /* MODAL */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 25, 50, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.2s ease; }
+        .modal-overlay[hidden] { display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-card { background: #fff; border-radius: 28px; padding: 26px 24px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45); animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1.5px solid #e2eef8; }
+        .modal-title-group { display: flex; align-items: baseline; gap: 10px; }
+        .modal-day-num { font-size: 2.2rem; font-weight: 900; color: var(--primary); line-height: 1; }
+        .modal-month-name { font-size: 1rem; color: #3a5a78; font-weight: 600; }
+        .modal-close { background: #f0f7fc; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: #4a6f8a; font-size: 1rem; font-weight: 700; transition: all 0.2s; flex-shrink: 0; font-family: inherit; }
+        .modal-close:hover { background: #e2eef8; color: var(--primary); transform: rotate(90deg); }
+
+        /* ACCORDION */
+        .acc-list { margin-bottom: 18px; }
+        .empty-events { color: #7a95aa; font-size: 0.82rem; text-align: center; padding: 24px 16px; background: #f5f9fc; border-radius: 14px; border: 1px dashed #d8e6f2; margin-bottom: 16px; }
+        .acc-item { border: 1.5px solid #d8e6f2; border-radius: 14px; margin-bottom: 10px; overflow: hidden; background: #fff; transition: all 0.2s; }
+        .acc-item[data-type="water"] { border-right: 4px solid #1f7a8c; }
+        .acc-item[data-type="national"] { border-right: 4px solid #b13e3e; }
+        .acc-item[data-type="kerman"] { border-right: 4px solid #c47e1a; }
+        .acc-item.done { border-color: #a5d6a7 !important; background: linear-gradient(135deg, #f1f8f1, #e8f5e9); border-right-color: var(--success) !important; }
+        .acc-header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer; transition: background 0.2s; user-select: none; flex-wrap: wrap; }
+        .acc-header:hover { background: #f5fbff; }
+        .acc-toggle { font-size: 1rem; color: var(--primary); font-weight: 900; transition: transform 0.25s; flex-shrink: 0; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: #e8f2fc; border-radius: 6px; }
+        .acc-title { flex: 1 1 130px; font-size: 0.85rem; font-weight: 700; color: #1d3b52; line-height: 1.5; word-break: break-word; min-width: 0; }
+        .acc-item.done .acc-title { color: #1b5e20; }
+        .acc-badge { flex-shrink: 0; font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+        .acc-badge.pending { background: #fce4e4; color: #b13e3e; }
+        .acc-badge.pending .red { color: #d32f2f; font-weight: 900; }
+        .acc-badge.complete { background: #c8e6c9; color: #1b5e20; }
+        .acc-badge.done { background: #2e7d32; color: #fff; cursor: pointer; transition: all 0.2s; }
+        .acc-badge.done:hover { background: #1b5e20; transform: scale(1.05); }
+        .acc-badge.none { background: #f0f4f8; color: #7a95aa; font-weight: 500; }
+
+        /* Confirm button */
+        .acc-confirm-btn {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: #fff;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            box-shadow: 0 3px 10px -3px rgba(46, 125, 50, 0.5);
+        }
+        .acc-confirm-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px -4px rgba(46, 125, 50, 0.6);
+        }
+        .acc-confirm-btn:active { transform: scale(0.97); }
+
+        .acc-del-btn { background: transparent; border: none; color: #a0b8cc; font-size: 1rem; cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: all 0.2s; flex-shrink: 0; font-family: inherit; }
+        .acc-del-btn:hover { background: #fce4e4; color: var(--danger); }
+        .acc-body { padding: 0 14px 14px; background: #fafcff; border-top: 1px dashed #e2eef8; }
+        .tasks-list { list-style: none; margin-bottom: 10px; padding-top: 10px; }
+        .task-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; margin-bottom: 5px; background: #fff; border: 1px solid #e8f0f8; transition: all 0.15s; }
+        .task-item:hover { background: #f5fbff; }
+        .task-item.task-done { background: #f1f8f1; border-color: #c8e6c9; }
+        .task-item.task-done .task-text { text-decoration: line-through; color: #7a95aa; }
+        .task-checkbox { width: 18px; height: 18px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+        .task-text { flex: 1; font-size: 0.82rem; color: #1d3b52; word-break: break-word; line-height: 1.5; }
+        .task-del { background: transparent; border: none; color: #a0b8cc; font-size: 1.15rem; font-weight: 900; cursor: pointer; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; font-family: inherit; line-height: 1; }
+        .task-del:hover { background: #fce4e4; color: var(--danger); }
+        .task-add { display: flex; gap: 6px; padding-top: 6px; }
+        .task-input { flex: 1; font-family: inherit; border: 1.5px solid #d8e6f2; border-radius: 10px; padding: 8px 12px; font-size: 0.82rem; background: #fff; transition: all 0.2s; color: #1e2b3c; }
+        .task-input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(42, 127, 170, 0.1); }
+        .task-add-btn { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border: none; width: 38px; height: 38px; border-radius: 10px; font-size: 1.3rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .task-add-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px var(--primary); }
+
+        .modal-add { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 16px; border-top: 1.5px dashed #e2eef8; margin-top: 8px; }
+        .modal-add input, .modal-add select { font-family: inherit; border: 1.5px solid #c2d9ea; border-radius: 14px; padding: 11px 14px; font-size: 0.88rem; background: #f9fcff; color: #1e2b3c; transition: all 0.2s; }
+        .modal-add input:focus, .modal-add select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(42, 127, 170, 0.12); background: #fff; }
+        .modal-add input { flex: 1 1 100%; } .modal-add select { flex: 1 1 auto; min-width: 140px; } .modal-add .btn { flex: 0 0 auto; padding: 11px 22px; font-size: 0.85rem; }
+        .autosave-note { font-size: 0.7rem; color: #6b8aa3; text-align: center; margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .autosave-note::before { content: '💾'; font-size: 0.9rem; }
+
+        /* SUGGESTION */
+        .suggestion-modal .modal-card { max-width: 550px; }
+        .suggestion-title { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .suggestion-item { background: #f5fbff; border-radius: 16px; padding: 16px; margin-bottom: 12px; border: 1px solid #d8e6f2; }
+        .suggestion-item h4 { font-size: 0.9rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
+        .suggestion-item p { font-size: 0.82rem; line-height: 1.7; color: #2a4a64; margin-bottom: 10px; }
+        .suggestion-source { font-size: 0.72rem; color: #5c7e99; background: #e9f2fa; padding: 6px 12px; border-radius: 20px; display: inline-block; border-right: 3px solid var(--accent); font-weight: 600; }
+        .no-suggestion { text-align: center; padding: 30px 20px; color: #7a95aa; font-size: 0.85rem; background: #f9fcff; border-radius: 16px; border: 1px dashed #d8e6f2; }
+
+        @media (max-width: 720px) {
+            body { padding-top: 14px; padding-bottom: 20px; }
+            .app-container { padding: 20px 10px 22px; border-radius: 26px; margin-bottom: 14px; }
+            .header-section { gap: 10px; } .logo-icon { font-size: 1.6rem; }
+            h1 { font-size: 1.15rem; flex-direction: column; align-items: flex-start; gap: 6px; line-height: 1.4; }
+            h1 span { font-size: 0.7rem; padding: 4px 12px; } .subhead { font-size: 0.8rem; padding: 6px 12px 6px 0; margin-bottom: 20px; }
+            .month-strip { gap: 8px; padding: 4px 2px 12px; margin-bottom: 20px; } .month-btn { padding: 8px 15px; font-size: 0.8rem; }
+            .calendar-wrapper { overflow: visible; padding-bottom: 0; } .calendar-grid { display: flex; flex-direction: column; min-width: 0; gap: 7px; }
+            .day-header { display: none; } .day-cell.empty { display: none; }
+            .day-cell { flex-direction: row; align-items: center; min-height: auto; padding: 10px 14px; border-radius: 16px; gap: 12px; box-shadow: 0 3px 10px -6px rgba(0, 60, 100, 0.15); }
+            .day-cell:hover { transform: none; } .day-cell:active { transform: scale(0.98); }
+            .day-cell.no-events { padding: 7px 14px; background: rgba(255, 255, 255, 0.45); box-shadow: none; }
+            .day-cell.no-events .event-list { display: none; }
+            .day-cell.no-events .day-number { border-left: none; padding-left: 0; flex-direction: row; gap: 8px; font-size: 1rem; color: #86a3b8; min-width: auto; }
+            .day-cell.no-events .day-number small { background: transparent; padding: 0; color: #9bb5c6; font-size: 0.68rem; }
+            .day-number { flex: 0 0 auto; margin: 0; border-bottom: none; border-left: 2px solid rgba(42, 127, 170, 0.22); padding: 0 0 0 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 54px; font-size: 1.45rem; line-height: 1.05; }
+            .day-number small { font-size: 0.55rem; padding: 1px 6px; margin: 0; }
+            .event-list { max-height: none; overflow: visible; flex: 1; padding: 0; font-size: 0.78rem; gap: 4px; justify-content: center; }
+            .event-list li { padding: 5px 10px 5px 8px; }
+            .legend { gap: 12px; font-size: 0.7rem; padding: 10px 4px 0; margin-top: 14px; } .legend-dot { width: 12px; height: 12px; } .dot-done { width: 14px; height: 14px; font-size: 0.55rem; }
+            .hint { font-size: 0.72rem; padding: 9px 14px; line-height: 1.6; margin-top: 14px; } .footer-actions { margin-top: 12px; } .footer-actions .btn { width: 100%; justify-content: center; }
+            .modal-overlay { align-items: flex-end; padding: 0; }
+            .modal-card { max-width: 100%; width: 100%; max-height: 92vh; border-radius: 26px 26px 0 0; padding: 20px 16px 22px; animation: slideUpMobile 0.32s cubic-bezier(0.4, 0, 0.2, 1); }
+            @keyframes slideUpMobile { from { transform: translateY(100%); } to { transform: translateY(0); } }
+            .modal-day-num { font-size: 1.8rem; } .modal-month-name { font-size: 0.9rem; }
+            .acc-header { padding: 10px 12px; gap: 6px; }
+            .acc-title { font-size: 0.8rem; flex-basis: 100%; order: 3; }
+            .acc-toggle { order: 1; } .acc-badge { order: 2; } .acc-confirm-btn { order: 2; font-size: 0.68rem; padding: 4px 10px; } .acc-del-btn { order: 2; }
+            .modal-add { flex-direction: column; } .modal-add input, .modal-add select, .modal-add .btn { width: 100%; }
+        }
+        @media (max-width: 400px) {
+            h1 { font-size: 1rem; } .month-btn { padding: 6px 11px; font-size: 0.72rem; }
+            .day-cell { padding: 8px 12px; gap: 9px; } .day-number { font-size: 1.2rem; min-width: 46px; padding-left: 9px; }
+            .day-number small { font-size: 0.5rem; } .event-list { font-size: 0.72rem; } .event-list li { padding: 4px 8px 4px 6px; }
+            .acc-title { font-size: 0.78rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+        /* ── انواع جدید مناسبت ── */
+        .event-list li.pr { border-right-color: #7b4fb0; background: #f3edfa; }
+        .event-list li.niro { border-right-color: #3f51b5; background: #eceefa; }
+        .event-list li.env { border-right-color: #6f8a1c; background: #f3f7e3; }
+        .acc-item[data-type="pr"] { border-right: 4px solid #7b4fb0; }
+        .acc-item[data-type="niro"] { border-right: 4px solid #3f51b5; }
+        .acc-item[data-type="env"] { border-right: 4px solid #6f8a1c; }
+        .dot-pr { background: #7b4fb0; } .dot-niro { background: #3f51b5; } .dot-env { background: #6f8a1c; }
+        .dot-warn { background: #fff3cd; border: 1.5px solid #e0a800; }
+        .day-cell.today { border: 2px solid var(--primary); box-shadow: 0 0 0 4px rgba(11, 79, 108, 0.12); }
+        .day-cell.today .day-number small { background: var(--primary); color: #fff; }
+
+        /* ── تب‌ها ── */
+        .tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+        .tab-btn { font-family: var(--font); font-weight: 800; font-size: 0.95rem; padding: 10px 24px; border-radius: 14px; border: 1.5px solid #c2d9ea; background: #ffffffcc; color: #17445c; cursor: pointer; transition: all 0.2s; }
+        .tab-btn:hover { background: #e4f0fc; }
+        .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .tab-btn:focus-visible, .up-chip:focus-visible, .month-btn:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+        /* ── مناسبت‌های پیش رو ── */
+        .upcoming { margin-bottom: 22px; padding: 14px 16px; background: #ffffffb3; border: 1px solid #d3e4f1; border-radius: 18px; }
+        .up-title { font-weight: 800; font-size: 0.9rem; color: var(--primary-dark); margin-bottom: 10px; }
+        .up-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+        .up-chip { flex: 0 0 auto; max-width: 240px; text-align: right; font-family: var(--font); background: #eef7fe; border: 1px solid #d3e4f1; border-right: 4px solid #2a7faa; border-radius: 12px; padding: 7px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; color: #1d3b52; }
+        .up-chip b { font-size: 0.72rem; color: var(--primary); }
+        .up-chip span { font-size: 0.78rem; font-weight: 600; line-height: 1.5; }
+        .up-chip.national { border-right-color: #b13e3e; background: #fdf0f0; }
+        .up-chip.water { border-right-color: #1f7a8c; background: #e6f5f7; }
+        .up-chip.kerman { border-right-color: #c47e1a; background: #fff6e8; }
+        .up-chip.pr { border-right-color: #7b4fb0; background: #f3edfa; }
+        .up-chip.niro { border-right-color: #3f51b5; background: #eceefa; }
+        .up-chip.env { border-right-color: #6f8a1c; background: #f3f7e3; }
+        .up-chip.confirmed { border-right-color: var(--success); background: #dff2e0; }
+        .up-empty { font-size: 0.8rem; color: #6b8aa3; }
+
+        /* ── آموزش همگانی ── */
+        .edu-intro { font-size: 0.9rem; line-height: 1.9; color: #2a4a64; margin-bottom: 8px; max-width: 70ch; }
+        .edu-progress { font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 18px; }
+        .edu-weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+        .edu-week { background: rgba(255, 255, 255, 0.82); border: 1px solid #d3e4f1; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+        .edu-head { display: flex; flex-direction: column; gap: 4px; }
+        .edu-label { align-self: flex-start; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--primary-light); border-radius: 20px; padding: 3px 12px; }
+        .edu-head h3 { font-size: 1rem; font-weight: 800; color: var(--primary-dark); line-height: 1.5; }
+        .edu-idea { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; background: #f5fbff; border: 1px solid #e0edf7; cursor: pointer; }
+        .edu-idea input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--success); }
+        .edu-idea.done { background: #f1f8f1; border-color: #c8e6c9; }
+        .edu-idea.done .edu-t { text-decoration: line-through; color: #6b8a6e; }
+        .edu-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .edu-t { font-size: 0.86rem; font-weight: 800; color: #1d3b52; line-height: 1.6; }
+        .edu-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .edu-tags span { font-size: 0.68rem; font-weight: 700; background: #e3eef8; color: #2f5a78; padding: 2px 10px; border-radius: 20px; }
+        .edu-d { font-size: 0.78rem; line-height: 1.8; color: #3a566c; }
+        .edu-note { margin-top: 18px; font-size: 0.78rem; color: #4a6f8a; }
+
+        /* ── پیشنهادها و تأیید ── */
+        .sug-group { font-size: 0.82rem; font-weight: 800; color: var(--primary-dark); margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 1.5px dashed #d8e6f2; }
+        .suggestion-item.kind { padding: 12px 14px; margin-bottom: 8px; }
+        .suggestion-item.kind h4 { margin-bottom: 4px; }
+        .suggestion-item.kind p { margin-bottom: 0; }
+        .confirm-overlay { z-index: 1100; }
+        .confirm-card { background: #fff; border-radius: 20px; padding: 22px; max-width: 380px; width: 100%; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.45); }
+        .confirm-card p { font-size: 0.92rem; line-height: 1.8; color: #1d3b52; }
+        .confirm-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn-danger { background: linear-gradient(135deg, #d32f2f, #a82020); }
+
+        .edu-sources { margin-top: 24px; padding: 16px; background: #ffffffb3; border: 1px solid #d3e4f1; border-radius: 18px; }
+        .edu-sources h3 { font-size: 0.9rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+        .edu-sources ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .edu-sources li { min-width: 0; overflow-wrap: anywhere; }
+        .edu-sources a { font-size: 0.8rem; color: var(--primary); }
+        .edu-sources p { margin-top: 10px; font-size: 0.75rem; color: #5c7e99; }
+
+        .suggestion-item.kind p, .suggestion-item p { white-space: pre-line; }
+        .edu-d b { color: var(--primary-dark); }
+
+    
+.eng-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.eng-bar label{font-size:.72rem;font-weight:700;color:#2a5a7a;display:flex;flex-direction:column;gap:4px;flex:1 1 180px}
+.eng-sel{font-family:var(--font);font-size:.85rem;padding:9px 12px;border-radius:12px;border:1.5px solid #c2d9ea;background:#fff;color:#17445c;font-weight:600}
+.eng-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.eng-tile{background:#ffffffcc;border:1px solid #d2e2f0;border-radius:16px;padding:10px 14px}
+.eng-tile small{color:#648aa8;font-size:.68rem;display:block}.eng-tile b{font-size:1.35rem;color:var(--primary-dark)}
+.eng-tile.hot{border-color:#e57373;background:#fdf0f0}.eng-tile.hot b{color:#b13e3e}
+.eng-bar2{height:6px;border-radius:6px;background:#dbe9f4;margin-top:6px;overflow:hidden}.eng-bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-light),var(--accent))}
+.eng-tag{font-size:.65rem;background:#fff6e8;color:#8a5a10;border:1px solid #f0d9ac;border-radius:8px;padding:2px 8px;font-weight:700}
+.eng-card{background:rgba(255,255,255,.8);border:1px solid #d2e2f0;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.eng-card h4{font-size:.95rem;color:var(--primary-dark);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eng-score{margin-right:auto;background:var(--primary);color:#fff;border-radius:20px;padding:2px 12px;font-size:.75rem}
+.eng-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.eng-chip{font-size:.68rem;padding:3px 10px;border-radius:20px;background:#e6f5f7;color:#0b4f6c;font-weight:600}
+.eng-chip.warn{background:#fff3dc;color:#8a5a10}.eng-chip.hot{background:#fde4e4;color:#b13e3e}
+.eng-kpi{font-size:.74rem;color:#3a5f7a;margin-bottom:8px}
+.eng-plan{background:#f4fbff;border:1.5px solid var(--accent);border-radius:18px;padding:16px;margin-top:14px}
+.eng-step{display:flex;gap:12px;padding:7px 0;border-bottom:1px dashed #c9dcea;font-size:.82rem;align-items:center}
+.eng-step b{min-width:130px;color:var(--primary)}.eng-step.past{opacity:.55}.eng-step em{color:#b13e3e;font-size:.68rem;font-style:normal}
+
+.org-card{background:#ffffffcc;border:1px solid #d2e2f0;border-radius:18px;padding:12px 16px;margin-bottom:16px}
+.org-card summary{cursor:pointer;font-weight:800;font-size:.85rem;color:var(--primary-dark)}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.cr-out{background:rgba(255,255,255,.85);border:1px solid #d2e2f0;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.cr-out h4{font-size:.85rem;color:var(--primary-dark);display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.cr-out textarea{width:100%;min-height:96px;font-family:var(--font);font-size:.8rem;line-height:1.8;border:1px solid #c9dcea;border-radius:12px;padding:8px 10px;background:#fbfdff;color:#1e2b3c;resize:vertical}
+.cr-cnt{margin-right:auto;font-size:.68rem;color:#4a6f8a}.cr-cnt.over{color:#b13e3e;font-weight:800}
+.cr-chk label{display:flex;gap:8px;font-size:.8rem;padding:4px 0}
+
+.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.db-box{background:rgba(255,255,255,.85);border:1px solid #d2e2f0;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.db-box h4{font-size:.88rem;color:var(--primary-dark);margin-bottom:10px}
+.db-row{display:flex;align-items:center;gap:10px;font-size:.76rem;margin:5px 0}.db-row span:first-child{min-width:110px;color:#2a4a62}
+.db-bar{flex:1;height:10px;background:#dbe9f4;border-radius:8px;overflow:hidden}.db-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-light),var(--accent))}
+.db-cols{display:flex;align-items:flex-end;gap:5px;height:110px}.db-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.62rem;color:#4a6f8a}
+.db-col i{display:block;width:100%;background:linear-gradient(0deg,var(--primary),var(--accent));border-radius:6px 6px 0 0;min-height:2px}
+.db-li{font-size:.78rem;padding:5px 0;border-bottom:1px dashed #c9dcea}
+</style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header-section">
+        <span class="logo-icon">💧</span>
+        <h1>تقویم محتوایی ۱۴۰۵ <span>آبفای استان کرمان</span></h1>
+    </div>
+    <div class="subhead">مناسبت‌ها، پیشنهاد اجرا و برنامه آموزش همگانی؛ از برنامه‌ریزی تا تایید نهایی</div>
+
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="calendar" role="tab">تقویم مناسبت‌ها</button>
+        <button type="button" class="tab-btn" data-tab="edu" role="tab">آموزش همگانی</button>
+        <button type="button" class="tab-btn" data-tab="engine" role="tab">🧠 موتور هوشمند</button>
+        <button type="button" class="tab-btn" data-tab="crisis" role="tab">📣 اطلاع‌رسانی قطعی</button>
+        <button type="button" class="tab-btn" data-tab="dash" role="tab">📊 داشبورد و خروجی</button>
+    </div>
+
+    <div id="calendarPanel">
+        <div class="upcoming" id="upcoming" hidden></div>
+        <div class="month-strip" id="monthStrip"></div>
+        <div class="calendar-wrapper"><div class="calendar-grid" id="calendarGrid"></div></div>
+
+        <div class="legend">
+            <span><span class="legend-dot dot-national"></span> ملی / مذهبی</span>
+            <span><span class="legend-dot dot-water"></span> تخصصی آب</span>
+            <span><span class="legend-dot dot-kerman"></span> استانی کرمان</span>
+            <span><span class="legend-dot dot-pr"></span> روابط عمومی</span>
+            <span><span class="legend-dot dot-niro"></span> وزارت نیرو / انرژی</span>
+            <span><span class="legend-dot dot-env"></span> محیط زیست / جهانی</span>
+            <span><span class="legend-dot dot-done">✓</span> تایید شده</span>
+            <span>⚠ نیازمند تایید تاریخ</span>
+        </div>
+
+        <div class="hint">💡 روی هر روز کلیک کنید. با دکمه «پیشنهاد» فهرست ایده‌های بنر و پوستر، کتاب، هدیه، پک، نشریه، آموزش و رویداد را ببینید. تسک‌ها را تیک بزنید و در پایان «تایید» را بزنید.</div>
+        <div class="footer-actions"><button class="btn btn-outline btn-sm" id="resetBtn" type="button">↺ بازنشانی همه تغییرات</button></div>
+    </div>
+
+    <div id="eduPanel" hidden>
+        <p class="edu-intro">برنامه سه‌ایده‌ای هفتگی برای آموزش همگانی؛ هر ایده شامل روش اجرای فنی، شاخص سنجش و مرجع الهام است. هر هفته به یک مناسبت یا فصل گره خورده است. ایده‌های انجام‌شده را تیک بزنید.</p>
+        <div class="edu-progress" id="eduProgress"></div>
+        <div class="edu-weeks" id="eduWeeks"></div>
+        <p class="edu-note">برنامه ۲۳ هفته از ۱۶ آبان ۱۴۰۵ تا اردیبهشت ۱۴۰۶ آماده است. هر ایده پیش از اجرا باید با بودجه و تأیید واحد تخصصی تطبیق داده شود.</p>
+        <div class="edu-sources">
+            <h3>نمونه‌های الهام‌بخش (از عنوان خبرها)</h3>
+            <ul>
+                <li><a href="https://www.mehrnews.com/news/6299525/داناب-وارد-هشت-سالگی-شد" target="_blank" rel="noopener">طرح ملی «داناب» وارد هشت‌سالگی شد (مهر)</a></li>
+                <li><a href="https://jamejamonline.ir/fa/news/1411493/طرح-داناب-در-یزد-شش-ساله-شد" target="_blank" rel="noopener">طرح داناب در یزد شش‌ساله شد (جام‌جم)</a></li>
+                <li><a href="https://www.iribnews.ir/fa/news/5629569/آغاز-طرح-همیار-آب-در-مدارس-کهگیلویه-و-بویراحمد" target="_blank" rel="noopener">آغاز طرح همیار آب در مدارس کهگیلویه و بویراحمد (خبرگزاری صداوسیما)</a></li>
+                <li><a href="https://www.iribnews.ir/fa/news/5528236/پاداش-برای-مشترکان-خوش‌مصرف-آب-در-مازندران" target="_blank" rel="noopener">پاداش برای مشترکان خوش‌مصرف آب در مازندران (خبرگزاری صداوسیما)</a></li>
+                <li><a href="https://www.eghtesadonline.com/fa/news/2111524/تقدیر-از-برگزیدگان-پویش-سراسری-آب-را-بیمه-کنیم" target="_blank" rel="noopener">تقدیر از برگزیدگان پویش سراسری «آب را بیمه کنیم» (اقتصادآنلاین)</a></li>
+                <li><a href="https://www.taadolnewspaper.ir/fa/news/397579/نصب-300-هزار-تجهیز-کاهنده-مصرف-آب-در-تهران" target="_blank" rel="noopener">نصب ۳۰۰ هزار تجهیز کاهنده مصرف آب در تهران (تعادل)</a></li>
+                <li><a href="https://donyayeasrar.ir/19186" target="_blank" rel="noopener">همکاری ۲۰ سمن زیست‌محیطی با آبفا اصفهان</a></li>
+                <li><a href="https://dv.southernwater.co.uk/latest-news/first-beyond-the-drain-school-tour-educates-youngsters-at-peacehaven" target="_blank" rel="noopener">Beyond the Drain school tour (Southern Water)</a></li>
+                <li><a href="https://roseville.ca.us/news/what_s_happening_in_roseville/what_happens_after_you_flush" target="_blank" rel="noopener">What happens after you flush (Roseville)</a></li>
+                <li><a href="https://thestar.com.my/news/nation/2024/12/19/span-wants-to-raise-awareness-of-water-conservation-through-video-competition" target="_blank" rel="noopener">SPAN video competition on water conservation (The Star)</a></li>
+                <li><a href="https://en.politis.com.cy/life/homeliving/1009602/distribution-of-free-tap-nozzles-that-save-up-to-30-water-begins" target="_blank" rel="noopener">Free tap nozzles distribution (Politis)</a></li>
+            </ul>
+            <p>این پیوندها فقط عنوان و موضوع طرح را نشان می‌دهند. جزئیات اجرا و هزینه را از همان شرکت‌ها استعلام کنید.</p>
+        </div>
+    </div>
+    <div id="engPanel" hidden>
+        <p class="edu-intro">موتور تصمیم‌یار: رویداد پیش‌رو، مخاطب و بودجه را انتخاب کنید؛ سیستم با قواعد ساختاریافته، حساسیت مناسبت و وضعیت آب (داده نمونه) ایده‌ها را امتیازدهی می‌کند و برنامه اجرای معکوس می‌سازد.</p>
+        <div class="eng-bar">
+            <label>رویداد (۷۵ روز آینده)<select class="eng-sel" id="engEv"></select></label>
+            <label>مخاطب<select class="eng-sel" id="engAud"><option value="all">همه</option><option value="kids">دانش‌آموزان</option><option value="families">خانوارها</option><option value="youth">جوانان و فضای مجازی</option><option value="media">رسانه‌ها</option><option value="org">سازمان‌ها و اصناف</option><option value="staff">همکاران</option></select></label>
+            <label>دسته<select class="eng-sel" id="engCat"><option value="">همه</option><option>پویش</option><option>آموزش</option><option>فنی و داده</option><option>رسانه</option></select></label>
+            <label>سقف هزینه<select class="eng-sel" id="engBud"><option value="1">کم</option><option value="2" selected>متوسط</option><option value="3">بالا</option></select></label>
+            <label>سناریوی داده نمونه<select class="eng-sel" id="engSc"><option value="today">وضعیت امروز</option><option value="summer">اوج تابستان</option><option value="drought">کم‌آبی شدید</option></select></label>
+        </div>
+        <div class="eng-data" id="engData"></div>
+        <div id="engRes"></div>
+        <div id="engPlan"></div>
+    </div>
+    <div id="crPanel" hidden>
+        <details class="org-card"><summary>⚙ پیکربندی سازمان (قابل‌استفاده برای هر روابط عمومی)</summary>
+            <div class="org-grid">
+                <label class="eng-bar" style="margin:0"><label>نام شرکت<input class="eng-sel" id="orgName"></label></label>
+                <label class="eng-bar" style="margin:0"><label>شماره ارتباط مردمی<input class="eng-sel" id="orgHot"></label></label>
+                <label class="eng-bar" style="margin:0"><label>امضای پیام‌ها<input class="eng-sel" id="orgSig"></label></label>
+            </div>
+        </details>
+        <div class="eng-bar">
+            <label>نوع رویداد<select class="eng-sel" id="crType"><option value="plan">قطعی برنامه‌ریزی‌شده</option><option value="inc">حادثه و قطعی ناگهانی</option><option value="prs">افت فشار آب</option><option value="qual">کیفیت آب (نیازمند توصیه بهداشتی تاییدشده)</option></select></label>
+            <label>محدوده (نام محله‌ها)<input class="eng-sel" id="crArea" value="بلوار جمهوری و اطراف"></label>
+            <label>روز<select class="eng-sel" id="crDay"></select></label>
+            <label>ساعت شروع<input class="eng-sel" type="time" id="crT" value="09:00"></label>
+            <label>مدت (ساعت)<input class="eng-sel" type="number" min="1" max="72" id="crDur" value="6"></label>
+            <label>علت<input class="eng-sel" id="crWhy" value="اصلاح و تعمیر خط انتقال"></label>
+            <label>توصیه بهداشتی تاییدشده (فقط کیفیت آب)<input class="eng-sel" id="crAdv" placeholder="متن مصوب واحد کنترل کیفیت"></label>
+        </div>
+        <div id="crOut"></div>
+    </div>
+    <div id="dbPanel" hidden>
+        <div class="db-grid" id="dbKpi"></div>
+        <div class="db-box"><h4>خروجی و پشتیبان‌گیری</h4>
+            <div class="eng-chips">
+                <button type="button" class="btn btn-sm" id="dbIcs">📅 خروجی تقویم (ICS)</button>
+                <button type="button" class="btn btn-sm" id="dbCsv">📑 خروجی Excel (CSV)</button>
+                <button type="button" class="btn btn-sm btn-outline" id="dbJson">💾 پشتیبان JSON</button>
+                <label class="btn btn-sm btn-outline" style="cursor:pointer">📥 بازیابی JSON<input type="file" id="dbImp" accept=".json" hidden></label>
+            </div><span class="eng-kpi" id="dbMsg"></span>
+        </div>
+        <div class="db-box"><h4>توزیع رویدادها بر حسب نوع</h4><div id="dbTypes"></div></div>
+        <div class="db-box"><h4>تعداد رویداد در هر ماه</h4><div class="db-cols" id="dbMonths"></div></div>
+        <div class="db-box"><h4>۱۴ روز آینده بدون برنامه اجرایی (به‌جز تعطیلات)</h4><div id="dbGap"></div></div>
+        <div class="db-box"><h4>⚠ نیازمند راستی‌آزمایی تاریخ</h4><div id="dbUnv"></div></div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-head">
+            <div class="modal-title-group"><span class="modal-day-num" id="modalDayNum">—</span><span class="modal-month-name" id="modalMonthName">—</span></div>
+            <button class="modal-close" id="modalClose" aria-label="بستن" type="button">✕</button>
+        </div>
+
+        <div class="acc-list" id="accordion"></div>
+
+        <div class="modal-add">
+            <input type="text" id="modalInput" placeholder="افزودن رویداد جدید برای این روز..." autocomplete="off" />
+            <select id="modalCategory">
+                <option value="national">ملی / مذهبی</option>
+                <option value="water">تخصصی آب</option>
+                <option value="kerman">استانی کرمان</option>
+                <option value="pr">روابط عمومی</option>
+                <option value="niro">وزارت نیرو / انرژی</option>
+                <option value="env">محیط زیست / جهانی</option>
+            </select>
+            <button class="btn" id="modalAddBtn" type="button">➕ افزودن رویداد</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-outline" id="suggestionBtn" type="button" style="flex:1; justify-content:center;">💡 پیشنهاد</button>
+        </div>
+        <div class="autosave-note">تغییرات به‌صورت خودکار ذخیره می‌شود</div>
+    </div>
+</div>
+
+<!-- SUGGESTION MODAL -->
+<div class="modal-overlay suggestion-modal" id="suggestionOverlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-head">
+            <div class="modal-title-group"><span class="modal-day-num" id="sugDayNum">—</span><span class="modal-month-name" id="sugMonthName">—</span></div>
+            <button class="modal-close" id="suggestionClose" aria-label="بستن" type="button">✕</button>
+        </div>
+        <div class="suggestion-title">💡 پیشنهادات اجرایی</div>
+        <div id="suggestionContent"></div>
+    </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="modal-overlay confirm-overlay" id="confirmOverlay" hidden>
+    <div class="confirm-card" role="alertdialog" aria-modal="true">
+        <p id="confirmMsg"></p>
+        <div class="confirm-actions">
+            <button class="btn btn-outline btn-sm" id="confirmCancel" type="button">انصراف</button>
+            <button class="btn btn-sm btn-danger" id="confirmOk" type="button">تایید</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ═══════════════ DATA ═══════════════ */
+    const MONTHS = [
+        { name: 'فروردین', days: 31 }, { name: 'اردیبهشت', days: 31 }, { name: 'خرداد', days: 31 },
+        { name: 'تیر', days: 31 }, { name: 'مرداد', days: 31 }, { name: 'شهریور', days: 31 },
+        { name: 'مهر', days: 30 }, { name: 'آبان', days: 30 }, { name: 'آذر', days: 30 },
+        { name: 'دی', days: 30 }, { name: 'بهمن', days: 30 }, { name: 'اسفند', days: 29 }
+    ];
+    const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
+    /* مناسبت‌های تقویم چاپی ۱۴۰۵ (چاپ الماس). هر ردیف: [ماه، روز، [مناسبت‌ها]] */
+    const IMG_ROWS = [
+        [0, 1, ['عید سعید فطر (تعطیل)', 'آغاز نوروز (تعطیل)']],
+        [0, 2, ['تعطیل به مناسبت عید سعید فطر (تعطیل)', 'عید نوروز (تعطیل)']],
+        [0, 3, ['عید نوروز (تعطیل)']],
+        [0, 4, ['عید نوروز (تعطیل)']],
+        [0, 6, ['زادروز زرتشت پیامبر']],
+        [0, 12, ['روز جمهوری اسلامی ایران (تعطیل)']],
+        [0, 13, ['روز طبیعت (تعطیل)']],
+        [0, 18, ['روز سلامتی']],
+        [0, 25, ['شهادت حضرت امام جعفر صادق (ع) (تعطیل)']],
+        [0, 30, ['ولادت حضرت معصومه (س) و روز دختران']],
+
+        [1, 3, ['روز بزرگداشت شیخ بهایی']],
+        [1, 9, ['ولادت حضرت امام رضا (ع)']],
+        [1, 10, ['روز ملی خلیج فارس']],
+        [1, 11, ['روز جهانی کار و کارگر']],
+        [1, 12, ['شهادت استاد مرتضی مطهری', 'روز معلم']],
+        [1, 27, ['شهادت حضرت امام محمد تقی (ع) «جوادالائمه»']],
+
+        [2, 1, ['روز بهره‌وری و بهینه‌سازی مصرف']],
+        [2, 2, ['شهادت مظلومانه زائران خانه خدا به دست مأموران آل سعود']],
+        [2, 3, ['شهادت حضرت امام محمد باقر (ع)', 'فتح خرمشهر در عملیات بیت‌المقدس و روز مقاومت، ایثار و پیروزی']],
+        [2, 5, ['روز نیایش (روز عرفه)']],
+        [2, 6, ['عید سعید قربان (تعطیل)', 'آغاز دهه امامت و ولایت']],
+        [2, 11, ['ولادت حضرت امام علی النقی الهادی (ع)']],
+        [2, 14, ['عید سعید غدیر خم (تعطیل)', 'رحلت حضرت امام خمینی (ره) رهبر کبیر انقلاب و بنیان‌گذار جمهوری اسلامی ایران (تعطیل)']],
+        [2, 15, ['قیام خونین ۱۵ خرداد (تعطیل)', 'روز جهانی محیط زیست']],
+        [2, 16, ['ولادت حضرت امام موسی کاظم (ع)']],
+        [2, 21, ['روز خانواده و تکریم بازنشستگان']],
+        [2, 26, ['آغاز سال هجری قمری ۱۴۴۸']],
+        [2, 27, ['روز جهاد کشاورزی (تشکیل جهاد سازندگی به فرمان امام خمینی (ره))']],
+
+        [3, 3, ['تاسوعای حسینی (تعطیل)']],
+        [3, 4, ['عاشورای حسینی (تعطیل)']],
+        [3, 6, ['شهادت حضرت امام زین‌العابدین (ع)']],
+        [3, 14, ['روز قلم']],
+        [3, 18, ['روز ادبیات کودکان و نوجوانان']],
+        [3, 19, ['شهادت حضرت امام زین‌العابدین (ع) به روایتی']],
+        [3, 21, ['روز عفاف و حجاب']],
+        [3, 22, ['روز فناوری اطلاعات']],
+        [3, 26, ['سالروز تأسیس نهاد شورای نگهبان']],
+        [3, 31, ['شهادت حضرت امام حسن مجتبی (ع) به روایتی', 'روز بزرگداشت سلمان فارسی']],
+
+        [4, 13, ['اربعین حسینی (تعطیل)']],
+        [4, 17, ['سالروز شهادت محمود صارمی', 'روز خبرنگار']],
+        [4, 21, ['رحلت حضرت رسول اکرم (ص) (تعطیل)', 'شهادت حضرت امام حسن مجتبی (ع) (تعطیل)']],
+        [4, 22, ['شهادت حضرت امام رضا (ع) (تعطیل)']],
+        [4, 23, ['هجرت حضرت رسول اکرم (ص) از مکه به مدینه']],
+        [4, 30, ['شهادت حضرت امام حسن عسکری (ع) و آغاز امامت حضرت ولی‌عصر (عج) (تعطیل)']],
+
+        [5, 2, ['آغاز هفته دولت', 'شهادت سید علی اندرزگو']],
+        [5, 3, ['ولادت حضرت رسول اکرم (ص) به روایت اهل سنت']],
+        [5, 4, ['روز کارمند', 'آغاز هفته وحدت']],
+        [5, 8, ['ولادت حضرت رسول اکرم (ص) و روز اخلاق و مهرورزی (تعطیل)', 'ولادت حضرت امام جعفر صادق (ع) مؤسس مذهب جعفری (تعطیل)']],
+        [5, 29, ['ولادت حضرت امام حسن عسکری (ع)']],
+        [5, 31, ['وفات حضرت معصومه (س)', 'آغاز هفته دفاع مقدس']],
+
+        [6, 5, ['شکست حصر آبادان در عملیات ثامن‌الائمه (ع)']],
+        [6, 7, ['روز بزرگداشت فرماندهان شهید دفاع مقدس', 'روز آتش‌نشانی و ایمنی']],
+        [6, 9, ['روز جهانی سالمندان']],
+        [6, 15, ['روز روستا و عشایر']],
+        [6, 22, ['روز جهانی استاندارد']],
+        [6, 24, ['ولادت حضرت زینب (س)']],
+        [6, 25, ['روز نسل‌کشی کودکان و زنان فلسطینی']],
+
+        [7, 2, ['شهادت حضرت فاطمه زهرا (س) به روایتی']],
+        [7, 8, ['شهادت محمدحسین فهمیده (بسیجی ۱۳ ساله)', 'روز نوجوان و بسیج دانش‌آموزی']],
+        [7, 13, ['روز دانش‌آموز', 'تسخیر لانه جاسوسی آمریکا به دست دانشجویان پیرو خط امام']],
+        [7, 14, ['روز فرهنگ عمومی']],
+        [7, 22, ['شهادت حضرت فاطمه زهرا (س) (تعطیل)']],
+        [7, 24, ['روز کتاب، کتاب‌خوانی و کتابدار', 'روز بزرگداشت آیت‌الله علامه سید محمدحسین طباطبایی']],
+
+        [8, 2, ['وفات حضرت ام‌البنین (س)', 'روز تکریم مادران و همسران شهدا']],
+        [8, 5, ['تشکیل بسیج مستضعفان به فرمان امام خمینی (ره)', 'روز بسیج مستضعفان']],
+        [8, 9, ['ولادت حضرت فاطمه زهرا (س) و روز زن', 'روز جزایر سه‌گانه خلیج فارس (بوموسی، تنب بزرگ و تنب کوچک)']],
+        [8, 10, ['شهادت آیت‌الله سید حسن مدرس و روز مجلس']],
+        [8, 11, ['شهادت میرزا کوچک‌خان جنگلی']],
+        [8, 12, ['تصویب قانون اساسی جمهوری اسلامی ایران', 'روز قانون اساسی جمهوری اسلامی ایران']],
+        [8, 16, ['روز دانشجو']],
+        [8, 20, ['ولادت حضرت امام محمد باقر (ع)']],
+        [8, 22, ['شهادت حضرت امام علی النقی الهادی (ع)']],
+        [8, 25, ['روز پژوهش']],
+        [8, 29, ['ولادت حضرت امام محمدتقی (ع) «جوادالائمه»']],
+        [8, 30, ['شب یلدا', 'ترویج فرهنگ میهمانی و پیوند با خویشان']],
+
+        [9, 2, ['ولادت حضرت امام علی (ع) (تعطیل)', 'روز پدر']],
+        [9, 4, ['ارتحال حضرت زینب (س)', 'تغییر قبله مسلمین از بیت‌المقدس به مکه معظمه']],
+        [9, 5, ['روز ایمنی در برابر زلزله و کاهش اثرات بلایای طبیعی']],
+        [9, 7, ['تشکیل نهضت سوادآموزی به فرمان امام خمینی (ره)']],
+        [9, 11, ['آغاز سال ۲۰۲۷ میلادی']],
+        [9, 13, ['روز جهانی مقاومت', 'شهادت الگوی اخلاص و عمل سردار سپهبد قاسم سلیمانی به دست استکبار جهانی']],
+        [9, 14, ['شهادت حضرت امام موسی کاظم (ع)']],
+        [9, 16, ['مبعث حضرت رسول اکرم (ص) (تعطیل)']],
+        [9, 19, ['روز شهدای دانشجو']],
+        [9, 22, ['ولادت حضرت امام حسین (ع)']],
+        [9, 23, ['ولادت حضرت ابوالفضل العباس (ع)']],
+        [9, 24, ['ولادت حضرت امام زین‌العابدین (ع)']],
+        [9, 30, ['ولادت حضرت علی‌اکبر (ع)']],
+
+        [10, 4, ['ولادت حضرت قائم (عج) و روز جهانی مستضعفان (تعطیل)']],
+        [10, 12, ['بازگشت امام خمینی (ره) به ایران و آغاز دهه مبارک فجر انقلاب اسلامی']],
+        [10, 22, ['پیروزی انقلاب اسلامی ایران و سقوط نظام شاهنشاهی (تعطیل)']],
+        [10, 28, ['وفات حضرت خدیجه (س)']],
+
+        [11, 3, ['ولادت حضرت امام حسن مجتبی (ع) و روز اکرام و تکریم خیرین']],
+        [11, 5, ['روز بزرگداشت خواجه نصیرالدین طوسی']],
+        [11, 7, ['ضربت خوردن حضرت امام علی (ع)']],
+        [11, 9, ['شهادت حضرت امام علی (ع) (تعطیل)']],
+        [11, 14, ['روز جهانی قدس (آخرین جمعه ماه رمضان)']],
+        [11, 15, ['روز درختکاری', 'روز آموزش همگانی حفظ محیط زیست']],
+        [11, 18, ['روز بزرگداشت سیدجمال‌الدین اسدآبادی']],
+        [11, 19, ['عید سعید فطر (تعطیل)']],
+        [11, 20, ['تعطیل به مناسبت عید سعید فطر (تعطیل)']],
+        [11, 25, ['روز بزرگداشت شهدا']],
+        [11, 29, ['روز ملی شدن صنعت نفت ایران (تعطیل)']]
+    ];
+    /* نوع‌ها: n ملی/مذهبی، w آب، k کرمان، p روابط عمومی، e نیرو/انرژی، v محیط زیست/جهانی. پرچم آخر (1) یعنی نیازمند تأیید */
+    const TYPE_MAP = { n: 'national', w: 'water', k: 'kerman', p: 'pr', e: 'niro', v: 'env' };
+    const DEFAULT_EVENTS = (function () {
+        const out = {};
+        const D = [
+            // فروردین
+            [0, 1, 'n', 'عید نوروز / عید سعید فطر (تعطیل)'],
+            [0, 2, 'n', 'عید نوروز / تعطیل عید فطر (تعطیل)'],
+            [0, 2, 'w', 'روز جهانی آب'],
+            [0, 3, 'n', 'عید نوروز (تعطیل)'],
+            [0, 3, 'v', 'روز جهانی هواشناسی'],
+            [0, 4, 'n', 'عید نوروز (تعطیل)'],
+            [0, 10, 'w', 'جشن آبانگاه (آب)', 1],
+            [0, 12, 'n', 'روز جمهوری اسلامی ایران (تعطیل)'],
+            [0, 13, 'n', 'روز طبیعت — سیزده‌بدر (تعطیل)'],
+            [0, 18, 'v', 'روز جهانی بهداشت'],
+            [0, 30, 'n', 'ولادت حضرت معصومه (س) — روز دختر'],
+            // اردیبهشت
+            [1, 2, 'v', 'روز جهانی زمین'],
+            [1, 3, 'w', 'بزرگداشت شیخ بهایی (مدیریت آب)'],
+            [1, 3, 'v', 'روز جهانی کتاب'],
+            [1, 8, 'v', 'روز جهانی ایمنی و سلامت در محیط کار'],
+            [1, 10, 'n', 'روز ملی خلیج فارس'],
+            [1, 10, 'e', 'پیشنهاد «روز صنعت برق» (غیررسمی)', 1],
+            [1, 11, 'n', 'روز جهانی کارگر'],
+            [1, 12, 'n', 'روز معلم — شهادت استاد مطهری'],
+            [1, 13, 'p', 'روز جهانی آزادی مطبوعات'],
+            [1, 27, 'p', '★ روز ارتباطات و روابط عمومی (روز جهانی ارتباطات)'],
+            [1, 28, 'n', 'بزرگداشت خیام — شهادت امام محمدتقی (ع)'],
+            // خرداد
+            [2, 1, 'e', 'روز بهره‌وری'],
+            [2, 1, 'v', 'روز جهانی تنوع زیستی'],
+            [2, 3, 'n', 'فتح خرمشهر و روز مقاومت، ایثار و پیروزی'],
+            [2, 6, 'n', 'عید سعید قربان (تعطیل)'],
+            [2, 10, 'v', 'روز جهانی بدون دخانیات'],
+            [2, 14, 'n', 'رحلت امام خمینی (ره) — عید سعید غدیر خم (تعطیل)'],
+            [2, 15, 'n', 'قیام ۱۵ خرداد (تعطیل)'],
+            [2, 15, 'v', 'روز جهانی محیط زیست'],
+            [2, 18, 'v', 'روز جهانی اقیانوس‌ها'],
+            [2, 20, 'w', 'همایش بانوی آب (آبفای استان کرمان)'],
+            [2, 25, 'w', 'هفته صرفه‌جویی آب (تاریخ دقیق ۱۴۰۵ از بخشنامه تأیید شود؛ یک منبع تیرماه نوشته) — آب، تاب‌آوری و امنیت ملی', 1],
+            [2, 26, 'w', 'هفته صرفه‌جویی آب — خانواده هوشمند و فرهنگ مصرف', 1],
+            [2, 26, 'n', 'آغاز ماه محرم (حدودی)', 1],
+            [2, 27, 'w', 'هفته صرفه‌جویی آب — آب، ارزش‌های دینی و حماسه کربلا', 1],
+            [2, 27, 'v', 'روز جهانی مقابله با بیابان‌زایی و خشکسالی'],
+            [2, 28, 'w', 'هفته صرفه‌جویی آب — آب، اقتصاد و سرمایه‌گذاری', 1],
+            [2, 29, 'w', 'هفته صرفه‌جویی آب — پساب، محیط زیست و توسعه پایدار', 1],
+            [2, 30, 'w', 'هفته صرفه‌جویی آب — آب، تحولات فناورانه و هوش مصنوعی', 1],
+            [2, 31, 'w', 'هفته صرفه‌جویی آب — مردمی‌سازی اقتصاد و مسئولیت اجتماعی', 1],
+            // تیر
+            [3, 1, 'w', 'جشن آب‌پاشونک'],
+            [3, 2, 'p', 'روز جهانی خدمات عمومی (ملل متحد)'],
+            [3, 3, 'n', 'تاسوعای حسینی (تعطیل)'],
+            [3, 4, 'n', 'عاشورای حسینی (تعطیل)'],
+            [3, 14, 'p', 'روز قلم'],
+            [3, 14, 'n', 'روز شهرداری و دهیاری'],
+            [3, 22, 'n', 'روز ملی فناوری اطلاعات', 1],
+            // مرداد
+            [4, 8, 'v', 'روز ملی جنگل', 1],
+            [4, 13, 'n', 'اربعین حسینی (تعطیل)'],
+            [4, 17, 'p', '★ روز خبرنگار'],
+            [4, 21, 'n', 'رحلت رسول اکرم (ص) — شهادت امام حسن مجتبی (ع) (تعطیل)'],
+            [4, 22, 'n', 'شهادت امام رضا (ع) (تعطیل)'],
+            [4, 30, 'n', 'شهادت امام حسن عسکری (ع) — آغاز امامت حضرت مهدی (عج) (تعطیل)'],
+            // شهریور
+            [5, 2, 'p', '★ آغاز هفته دولت (۲ تا ۸ شهریور) — فرصت نمایش دستاوردها'],
+            [5, 4, 'p', 'روز کارمند'],
+            [5, 8, 'n', 'روز مبارزه با تروریسم — میلاد پیامبر (ص) و امام جعفر صادق (ع) (تعطیل)'],
+            [5, 17, 'v', 'روز جهانی باسوادی'],
+            [5, 25, 'v', 'روز جهانی حفظ لایه ازن'],
+            [5, 31, 'n', 'آغاز هفته دفاع مقدس'],
+            // مهر
+            [6, 5, 'w', 'روز جهانی رودخانه‌ها (آخرین یکشنبه سپتامبر، تاریخ تقریبی)', 1],
+            [6, 7, 'n', 'روز آتش‌نشانی و ایمنی'],
+            [6, 9, 'v', 'روز جهانی سالمندان'],
+            [6, 13, 'v', 'روز جهانی معلم'],
+            [6, 15, 'n', 'روز روستا و عشایر'],
+            [6, 16, 'n', 'روز ملی کودک'],
+            [6, 17, 'p', 'روز جهانی پست'],
+            [6, 20, 'n', 'بزرگداشت حافظ'],
+            [6, 21, 'v', 'روز جهانی کاهش بلایای طبیعی', 1],
+            [6, 22, 'w', 'جشنواره «نخستین واژه آب» (همزمان با هفته ملی کودک)', 1],
+            [6, 23, 'w', 'روز جهانی شستن دست‌ها'],
+            [6, 24, 'k', 'سالروز آتش‌زدن مسجد جامع کرمان (۱۳۵۷)'],
+            [6, 24, 'n', 'ولادت حضرت زینب (س) — روز پرستار'],
+            [6, 24, 'v', 'روز جهانی غذا'],
+            // آبان
+            [7, 8, 'n', 'روز نوجوان و بسیج دانش‌آموزی'],
+            [7, 10, 'w', 'جشن آبانگان (آب)'],
+            [7, 13, 'n', 'روز دانش‌آموز'],
+            [7, 14, 'n', 'روز فرهنگ عمومی'],
+            [7, 24, 'n', 'روز کتاب و کتاب‌خوانی — آغاز هفته کتاب'],
+            [7, 25, 'w', 'آغاز نمایشگاه ملی «آب به قیمت جان»', 1],
+            [7, 26, 'w', 'نمایشگاه ملی «آب به قیمت جان»', 1],
+            [7, 27, 'w', 'پایان نمایشگاه ملی «آب به قیمت جان»', 1],
+            [7, 28, 'w', 'روز جهانی توالت'],
+            // آذر
+            [8, 5, 'n', 'روز بسیج مستضعفان'],
+            [8, 9, 'n', 'ولادت حضرت فاطمه (س) — روز زن و مادر (حدودی)', 1],
+            [8, 12, 'v', 'روز جهانی افراد دارای معلولیت'],
+            [8, 14, 'v', 'روز جهانی خاک'],
+            [8, 16, 'n', 'روز دانشجو'],
+            [8, 25, 'n', 'روز پژوهش'],
+            [8, 30, 'n', 'شب یلدا'],
+            // دی
+            [9, 2, 'n', 'ولادت امام علی (ع) — روز پدر (تعطیل)'],
+            [9, 5, 'n', 'روز ملی ایمنی در برابر زلزله'],
+            [9, 11, 'k', 'آغاز «هفته مقاومت» (کرمان)'],
+            [9, 13, 'k', 'سالگرد شهادت سردار سلیمانی'],
+            [9, 14, 'n', 'شهادت امام موسی کاظم (ع)'],
+            [9, 16, 'n', 'مبعث حضرت رسول اکرم (ص) (تعطیل)'],
+            [9, 18, 'k', 'پایان «هفته مقاومت» (کرمان)'],
+            [9, 22, 'n', 'روز پاسدار — ولادت امام حسین (ع)'],
+            [9, 23, 'n', 'روز جانباز — ولادت حضرت ابوالفضل العباس (ع)'],
+            [9, 24, 'n', 'ولادت امام زین‌العابدین (ع)'],
+            // بهمن
+            [10, 4, 'n', 'ولادت حضرت قائم (عج) — جشن نیمه شعبان (تعطیل)'],
+            [10, 12, 'n', 'بازگشت امام خمینی (ره) به ایران'],
+            [10, 13, 'v', 'روز جهانی تالاب‌ها'],
+            [10, 22, 'n', 'پیروزی انقلاب اسلامی (تعطیل)'],
+            [10, 22, 'w', 'نمایشگاه بین‌المللی صنعت آب و فاضلاب ایران (دوره و تاریخ ۱۴۰۵ را از برگزارکننده استعلام کنید)', 1],
+            [10, 28, 'n', 'وفات حضرت خدیجه (س)'],
+            // اسفند
+            [11, 3, 'n', 'ولادت امام حسن مجتبی (ع)'],
+            [11, 5, 'e', 'روز مهندس — بزرگداشت خواجه نصیرالدین طوسی'],
+            [11, 9, 'n', 'شهادت امام علی (ع) (تعطیل)'],
+            [11, 13, 'w', 'روز ملی آب (ایران)', 1],
+            [11, 14, 'e', 'روز جهانی بهره‌وری انرژی (۵ مارس)', 1],
+            [11, 15, 'v', 'روز درختکاری — آغاز هفته منابع طبیعی'],
+            [11, 17, 'v', 'روز جهانی زن'],
+            [11, 19, 'n', 'عید سعید فطر (تعطیل)'],
+            [11, 20, 'n', 'تعطیل به مناسبت عید سعید فطر (تعطیل)'],
+            [11, 24, 'p', 'روز جهانی حقوق مصرف‌کنندگان (مشترکین)', 1],
+            [10, 19, 'n', 'آغاز ماه رمضان ۱۴۴۸ (حدودی؛ به رؤیت هلال بستگی دارد)', 1],
+            [11, 6, 'n', 'شب قدر — شب نوزدهم رمضان (حدودی)', 1],
+            [11, 8, 'n', 'شب قدر — شب بیست‌ویکم رمضان (حدودی)', 1],
+            [11, 10, 'n', 'شب قدر — شب بیست‌وسوم رمضان (حدودی)', 1],
+            [9, 30, 'n', 'ولادت حضرت علی‌اکبر (ع) و روز جوان'],
+            [7, 18, 'p', 'روز ملی کیفیت (حدودی؛ تأیید شود)', 1],
+            [11, 29, 'n', 'روز ملی شدن صنعت نفت ایران']
+        ];
+        const imgDays = {};
+        IMG_ROWS.forEach(function (r) { imgDays[r[0] + '-' + r[1]] = true; });
+        const STOP = new Set(['روز', 'حضرت', 'امام', 'شهادت', 'ولادت', 'سالروز', 'بزرگداشت', 'جهانی', 'ملی', 'تعطیل', 'ایران', 'اسلامی', 'آغاز']);
+        const toks = function (s) { return String(s).replace(/[()«»،:\-—★]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 3 && !STOP.has(w); }); };
+        const similar = function (a, b) {
+            const A = toks(a), B = toks(b);
+            let n = 0;
+            B.forEach(function (w) { if (A.indexOf(w) > -1) n++; });
+            return n >= 2 || (n >= 1 && Math.min(A.length, B.length) <= 2);
+        };
+        const typeOf = function (t) {
+            if (/سلیمانی|کرمان/.test(t)) return 'k';
+            if (/محیط زیست|درختکاری|منابع طبیعی|تنوع زیستی/.test(t)) return 'v';
+            if (/خبرنگار|روابط عمومی|ارتباطات|مطبوعات|روز قلم|تبلیغ|اطلاع‌رسانی|دیپلماسی فرهنگی/.test(t)) return 'p';
+            if (/بهره‌وری|مهندس|برق|انرژی/.test(t)) return 'e';
+            return 'n';
+        };
+        D.forEach(function (r) {
+            const k = r[0] + '-' + r[1];
+            if (r[2] === 'n' && imgDays[k]) return; /* تقویم چاپی مرجع روزهایی است که در آن مناسبت دارد */
+            if (!out[k]) out[k] = [];
+            const ev = { text: r[3], type: TYPE_MAP[r[2]], tasks: [], confirmed: false };
+            if (r[4]) ev.u = true;
+            out[k].push(ev);
+        });
+        IMG_ROWS.forEach(function (r) {
+            const k = r[0] + '-' + r[1];
+            if (!out[k]) out[k] = [];
+            r[2].forEach(function (text) {
+                if (out[k].some(function (e) { return similar(e.text, text); })) return;
+                out[k].push({ text: text, type: TYPE_MAP[typeOf(text)], tasks: [], confirmed: false });
+            });
+        });
+        return out;
+    })();
+
+    const SUGGESTIONS = {
+        '0-2': [{ title: 'مسابقه نقاشی «آب، میراث کرمان»', desc: 'برگزاری مسابقه نقاشی برای کودکان با محوریت قنات‌ها و سازه‌های آبی تاریخی استان کرمان و اهدای نشان «میراب کوچک».', source: 'الهام از استان قزوین (نشان «من میراب هستم»)' }],
+        '0-30': [{ title: 'کارگاه «بانوی آب» ویژه مادران و دختران', desc: 'کارگاه آموزشی مدیریت مصرف آب در خانه، معرفی لوازم کاهنده و نقش بانوان در انتقال فرهنگ مصرف بهینه.', source: 'الهام از استان اصفهان (پویش «از من که برمیاد»)' }],
+        '1-2': [{ title: 'کارگاه «آب مجازی» و محیط زیست', desc: 'کارگاه‌های آموزشی برای دانش‌آموزان درباره مفهوم آب مجازی و نقش آن در حفظ محیط زیست.', source: 'الهام از طرح «داناب» و بازی رومیزی «خط آب» استان یزد' }],
+        '1-11': [{ title: 'تقدیر از کارگران حوزه آب و فاضلاب', desc: 'تولید موشن‌گرافیک و محتوای روایی از تلاش کارگران خدمات شهری در حوزه آب.', source: 'الهام از رویکرد استان خراسان رضوی' }],
+        '1-12': [{ title: 'تقدیر از معلمان پیشگام در فرهنگ آب', desc: 'تقدیر از معلمانی که در ترویج مصرف بهینه پیشگام بوده‌اند و دعوت از آن‌ها به جشنواره «نخستین واژه آب».', source: 'الهام از استان خراسان رضوی و فارس' }],
+        '2-20': [{ title: 'همایش بانوی آب (تداوم و گسترش)', desc: 'گسترش همایش با دعوت از بانوان تأثیرگذار، کارگاه‌های تخصصی و معرفی سفیران بانوی آب.', source: 'عملکرد خود آبفای کرمان + اصفهان' }],
+        '2-25': [
+            { title: 'پویش «کرمان منهای ۲۰»', desc: 'کاهش ۲۰ لیتری مصرف روزانه با تبلیغات در مترو و اتوبوس و استفاده از ظرفیت مساجد و هیئات مذهبی.', source: 'الهام از اصفهان (پویش «اصفهان منهای ۲۰») و فارس' },
+            { title: 'برنامه‌های فرهنگی در هیئات مذهبی', desc: 'استفاده از ظرفیت سخنرانان مذهبی و مداحان برای ترویج صرفه‌جویی آب ویژه ایام محرم.', source: 'الهام از استان فارس' }
+        ],
+        '4-17': [{ title: 'پویش «هر شهروند، یک گزارشگر آب»', desc: 'دعوت از خبرنگاران و شهروندان برای ارسال ویدیوهای خلاقانه درباره راهکارهای صرفه‌جویی.', source: 'پویش ملی «هر شهروند، یک گزارشگر آب» (کرمان)' }],
+        '5-2': [{ title: 'نمایشگاه دستاوردها و سفیران آب', desc: 'برگزاری نمایشگاه دستاوردها در هفته دولت و معرفی کودکان به عنوان سفیران آب.', source: 'عملکرد خود آبفای کرمان' }],
+        '6-16': [{ title: 'نمایش «عمو فیتیل‌های‌ها» با موضوع آب', desc: 'اجرای نمایشی خلاقانه برای کودکان با مفاهیم ارزش آب و صرفه‌جویی، همراه با پرسش و پاسخ.', source: 'عملکرد خود آبفای کرمان' }],
+        '6-22': [{ title: 'جشنواره «نخستین واژه آب»', desc: 'نمایش عروسکی، مسابقه نقاشی، شعرخوانی و اهدای نشان «من میراب هستم» به کودکان.', source: 'الهام از قزوین، اصفهان و اردبیل' }],
+        '7-13': [{ title: 'افتتاحیه طرح ملی «داناب»', desc: 'همزمان با روز دانش‌آموز، مراسم افتتاحیه طرح نجات آب در مدارس متوسطه اول کرمان با امضای میثاق‌نامه.', source: 'الهام از استان آذربایجان شرقی' }],
+        '7-19': [{ title: 'پویش «نجات قطره‌ها»', desc: 'پویش در یکی از مدارس کرمان شامل کارگاه آموزشی، ساخت کاردستی و رنگ‌آمیزی مشارکتی دیوار مدرسه.', source: 'الهام از استان البرز' }],
+        '7-24': [
+            { title: 'جشنواره کتاب و کتابخوانی (کارکنان)', desc: 'جشنواره برای کارکنان آبفای کرمان با فروش کتاب، مسابقه کتاب‌خوانی و کارگاه تقویت حافظه.', source: 'الهام از آبفای منطقه ۶ اصفهان' },
+            { title: 'توزیع بسته فرهنگی کتاب', desc: 'توزیع کتاب‌های محیط زیست و مدیریت منابع آب میان همکاران و خانواده‌ها.', source: 'الهام از آبفای سبزوار' }
+        ],
+        '8-16': [
+            { title: 'طرح «سفیران آب» در دانشگاه‌ها', desc: 'انتخاب دانشجویان علاقه‌مند به عنوان سفیران آب برای انتقال پیام‌های مدیریت مصرف.', source: 'الهام از استان البرز' },
+            { title: 'بازدید علمی دانشجویان از تاسیسات', desc: 'تور بازدید دانشجویان مهندسی آب و محیط زیست از تصفیه‌خانه و آزمایشگاه.', source: 'الهام از استان البرز' }
+        ],
+        '8-14': [{ title: 'آغاز پویش «نصفش کنیم»', desc: 'پویش کاهش ۵۰ درصدی مصرف آب با بیلبوردهای شهری و کمپین فضای مجازی.', source: 'الهام از استان تهران' }],
+        '8-30': [
+            { title: 'جشن کودکانه شب یلدا با محوریت آب', desc: 'جشن ویژه کودکان در فرهنگسراها با نمایش، مسابقه و آموزش صرفه‌جویی به زبان کودکانه.', source: 'الهام از استان تهران' },
+            { title: 'تقدیر از «خوش‌مصرف‌ها» در آستانه یلدا', desc: 'تقدیر از مشترکان با الگوی مصرف بهینه (به‌ویژه خانواده‌های معظم شهدا) با اهدای لوح «حامی آب».', source: 'الهام از آبفای منطقه ۶ تهران' }
+        ],
+        '9-11': [{ title: 'محتوای ویژه «آب، ایثار و مقاومت»', desc: 'روایت تلاش‌های جهادگران عرصه آب در مناطق محروم، همزمان با سالگرد شهادت سردار سلیمانی.', source: 'الهام از استان فارس' }],
+        '11-5': [{ title: 'تقدیر از مهندسان و کارکنان فنی', desc: 'تقدیر از مهندسان در پروژه‌های آبرسانی و انتشار محتوای پشت‌صحنه تلاش‌هایشان.', source: 'الهام از وزارت نیرو' }],
+        '11-13': [{ title: 'گزارش تصویری وضعیت منابع آبی کرمان', desc: 'انتشار اینفوگرافیک و گزارش تصویری از وضعیت منابع آبی استان و دعوت از شهروندان برای بازدید از تصفیه‌خانه‌ها.', source: 'الهام از استان خراسان رضوی' }]
+    };
+
+    /* ═══════════════ STORAGE ═══════════════ */
+    const STORAGE_EVENTS = 'abfa_kerman_1405_events_v5';
+
+    let currentMonth = 0;
+    let events = {};
+    let editingMonth = null, editingDay = null;
+
+    function migrateData(evts) {
+        Object.keys(evts).forEach(key => {
+            evts[key] = evts[key].map(ev => {
+                if (!Array.isArray(ev.tasks)) ev.tasks = [];
+                if (typeof ev.confirmed !== 'boolean') {
+                    // auto-confirm old data where all tasks were done
+                    const allDone = ev.tasks.length > 0 && ev.tasks.every(t => t.done);
+                    ev.confirmed = allDone;
+                }
+                return ev;
+            });
+        });
+        return evts;
+    }
+
+    function loadFromStorage() {
+        let se = null;
+        try { se = localStorage.getItem(STORAGE_EVENTS); } catch (e) { se = null; }
+        if (se) {
+            try { events = migrateData(JSON.parse(se)); }
+            catch (e) { events = JSON.parse(JSON.stringify(DEFAULT_EVENTS)); }
+        } else {
+            events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+        }
+    }
+    function saveEvents() {
+        try { localStorage.setItem(STORAGE_EVENTS, JSON.stringify(events)); } catch (e) {}
+    }
+    function toPersianDigits(n) {
+        const p = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+        return String(n).replace(/\d/g, d => p[+d]);
+    }
+    function getEventsForDay(m, d) { return events[`${m}-${d}`] || []; }
+
+    function getEventTaskStats(ev) {
+        const tasks = ev.tasks || [];
+        const total = tasks.length;
+        const done = tasks.filter(t => t.done).length;
+        return { total, done, pending: total - done };
+    }
+    function areAllTasksDone(ev) {
+        const tasks = ev.tasks || [];
+        return tasks.length > 0 && tasks.every(t => t.done);
+    }
+    function isEventConfirmed(ev) {
+        return ev.confirmed === true;
+    }
+
+    /* ═══════════════ MONTH BUTTONS ═══════════════ */
+    function buildMonthButtons() {
+        const strip = document.getElementById('monthStrip');
+        strip.innerHTML = '';
+        MONTHS.forEach((m, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'month-btn' + (idx === currentMonth ? ' active' : '');
+            btn.textContent = m.name;
+            btn.addEventListener('click', () => {
+                currentMonth = idx;
+                buildMonthButtons();
+                renderCalendar();
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+            strip.appendChild(btn);
+        });
+    }
+
+    /* ═══════════════ RENDER CALENDAR ═══════════════ */
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+
+        WEEKDAYS.forEach(wd => {
+            const h = document.createElement('div');
+            h.className = 'day-header';
+            h.textContent = wd;
+            grid.appendChild(h);
+        });
+
+        const month = MONTHS[currentMonth];
+        const daysInMonth = month.days;
+        let daysBefore = 0;
+        for (let i = 0; i < currentMonth; i++) daysBefore += MONTHS[i].days;
+        const firstWeekdayIndex = daysBefore % 7;
+
+        for (let i = 0; i < firstWeekdayIndex; i++) {
+            const empty = document.createElement('div');
+            empty.className = 'day-cell empty';
+            grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const cell = document.createElement('div');
+            cell.className = 'day-cell';
+            cell.dataset.day = d;
+            cell.dataset.month = currentMonth;
+            if (isToday(currentMonth, d)) cell.classList.add('today');
+            cell.setAttribute('role', 'button');
+            cell.setAttribute('tabindex', '0');
+
+            const dayEvents = getEventsForDay(currentMonth, d);
+            if (dayEvents.length === 0) cell.classList.add('no-events');
+
+            const numDiv = document.createElement('div');
+            numDiv.className = 'day-number';
+            numDiv.innerHTML = `${toPersianDigits(d)} <small>${month.name}</small>`;
+            cell.appendChild(numDiv);
+
+            const ul = document.createElement('ul');
+            ul.className = 'event-list';
+
+            dayEvents.forEach(ev => {
+                const li = document.createElement('li');
+                li.className = ev.type || 'national';
+                const stats = getEventTaskStats(ev);
+                const allDone = areAllTasksDone(ev);
+                const confirmed = isEventConfirmed(ev);
+
+                if (confirmed) {
+                    li.classList.add('confirmed');
+                    const span = document.createElement('span');
+                    span.className = 'ev-text';
+                    span.textContent = (ev.u ? '⚠ ' : '') + ev.text;
+                    li.appendChild(span);
+                } else {
+                    const span = document.createElement('span');
+                    span.className = 'ev-text';
+                    span.textContent = (ev.u ? '⚠ ' : '') + ev.text;
+                    li.appendChild(span);
+                    if (stats.total > 0) {
+                        const badge = document.createElement('span');
+                        badge.className = allDone ? 'ev-badge-complete' : 'ev-badge-pending';
+                        badge.textContent = `${toPersianDigits(stats.done)}/${toPersianDigits(stats.total)}`;
+                        badge.title = allDone
+                            ? `همه ${toPersianDigits(stats.total)} تسک انجام شد — در انتظار تایید`
+                            : `${toPersianDigits(stats.done)} انجام‌شده از ${toPersianDigits(stats.total)}`;
+                        li.appendChild(badge);
+                    }
+                }
+
+                ul.appendChild(li);
+            });
+
+            cell.appendChild(ul);
+            cell.addEventListener('click', () => openModal(currentMonth, d));
+            cell.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(currentMonth, d);
+                }
+            });
+            grid.appendChild(cell);
+        }
+    }
+
+    /* ═══════════════ MODAL ═══════════════ */
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalDayNum = document.getElementById('modalDayNum');
+    const modalMonthName = document.getElementById('modalMonthName');
+    const accordion = document.getElementById('accordion');
+    const modalInput = document.getElementById('modalInput');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalAddBtn = document.getElementById('modalAddBtn');
+
+    function openModal(monthIdx, day) {
+        editingMonth = monthIdx;
+        editingDay = day;
+        modalDayNum.textContent = toPersianDigits(day);
+        modalMonthName.textContent = MONTHS[monthIdx].name;
+        buildAccordion();
+        modalOverlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => modalInput.focus(), 150);
+    }
+
+    function closeModal() {
+        modalOverlay.hidden = true;
+        document.body.style.overflow = '';
+        editingMonth = null;
+        editingDay = null;
+        modalInput.value = '';
+        renderCalendar();
+    }
+
+    /* ═══════════════ ACCORDION ═══════════════ */
+    function buildAccordion() {
+        const key = `${editingMonth}-${editingDay}`;
+        const list = events[key] || [];
+
+        // preserve open state
+        const openSet = new Set();
+        accordion.querySelectorAll('.acc-item').forEach(item => {
+            if (!item.querySelector('.acc-body').hidden) {
+                openSet.add(item.dataset.eventIdx);
+            }
+        });
+
+        accordion.innerHTML = '';
+
+        if (list.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-events';
+            empty.textContent = 'هنوز رویدادی برای این روز ثبت نشده است. از فرم پایین اضافه کنید.';
+            accordion.appendChild(empty);
+            return;
+        }
+
+        list.forEach((ev, idx) => {
+            const item = buildAccordionItem(ev, idx);
+            accordion.appendChild(item);
+            if (openSet.has(String(idx))) {
+                item.querySelector('.acc-body').hidden = false;
+                item.querySelector('.acc-toggle').textContent = '−';
+            }
+        });
+    }
+
+    function buildAccordionItem(ev, idx) {
+        const item = document.createElement('div');
+        item.className = 'acc-item';
+        item.dataset.eventIdx = idx;
+        item.dataset.type = ev.type || 'national';
+
+        const stats = getEventTaskStats(ev);
+        const allDone = areAllTasksDone(ev);
+        const confirmed = isEventConfirmed(ev);
+        if (confirmed) item.classList.add('done');
+
+        // Header
+        const header = document.createElement('div');
+        header.className = 'acc-header';
+
+        const toggle = document.createElement('span');
+        toggle.className = 'acc-toggle';
+        toggle.textContent = '+';
+
+        const title = document.createElement('span');
+        title.className = 'acc-title';
+        title.textContent = (ev.u ? '⚠ ' : '') + ev.text;
+
+        // Badge
+        const badge = document.createElement('span');
+        badge.className = 'acc-badge';
+
+        if (confirmed) {
+            badge.classList.add('done');
+            badge.textContent = '✓ انجام شده';
+            badge.title = 'کلیک برای لغو تایید';
+            badge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                askConfirm(`لغو تایید انجام مناسبت «${ev.text}»؟`, () => {
+                    ev.confirmed = false;
+                    saveEvents();
+                    buildAccordion();
+                    renderCalendar();
+                });
+            });
+        } else if (allDone) {
+            badge.classList.add('complete');
+            badge.textContent = `✓ همه ${toPersianDigits(stats.total)} تسک انجام شد`;
+        } else if (stats.total > 0) {
+            badge.classList.add('pending');
+            badge.innerHTML = `${toPersianDigits(stats.pending)} <span class="red">انجام نشده</span> از ${toPersianDigits(stats.total)}`;
+        } else {
+            badge.classList.add('none');
+            badge.textContent = 'بدون تسک';
+        }
+
+        // Confirm button (when all tasks done OR no tasks, and not yet confirmed)
+        let confirmBtn = null;
+        if (!confirmed && (allDone || stats.total === 0)) {
+            confirmBtn = document.createElement('button');
+            confirmBtn.className = 'acc-confirm-btn';
+            confirmBtn.textContent = '✓ تایید';
+            confirmBtn.title = 'تایید انجام این مناسبت';
+            confirmBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                ev.confirmed = true;
+                saveEvents();
+                buildAccordion();
+                renderCalendar();
+            });
+        }
+
+        // Delete
+        const delBtn = document.createElement('button');
+        delBtn.className = 'acc-del-btn';
+        delBtn.textContent = '🗑';
+        delBtn.title = 'حذف رویداد';
+        delBtn.setAttribute('aria-label', 'حذف رویداد');
+
+        header.appendChild(toggle);
+        header.appendChild(title);
+        header.appendChild(badge);
+        if (confirmBtn) header.appendChild(confirmBtn);
+        header.appendChild(delBtn);
+
+        // Body
+        const body = document.createElement('div');
+        body.className = 'acc-body';
+        body.hidden = true;
+
+        const tasksList = document.createElement('ul');
+        tasksList.className = 'tasks-list';
+
+        (ev.tasks || []).forEach(task => {
+            tasksList.appendChild(createTaskElement(ev, task, tasksList));
+        });
+
+        body.appendChild(tasksList);
+
+        // Add task
+        const taskAdd = document.createElement('div');
+        taskAdd.className = 'task-add';
+
+        const taskInput = document.createElement('input');
+        taskInput.type = 'text';
+        taskInput.placeholder = 'تسک جدید...';
+        taskInput.className = 'task-input';
+
+        const taskAddBtn = document.createElement('button');
+        taskAddBtn.className = 'task-add-btn';
+        taskAddBtn.textContent = '+';
+        taskAddBtn.title = 'افزودن تسک';
+
+        taskAddBtn.addEventListener('click', () => {
+            const t = taskInput.value.trim();
+            if (!t) { taskInput.focus(); return; }
+            if (!ev.tasks) ev.tasks = [];
+            const newTask = { text: t, done: false };
+            ev.tasks.push(newTask);
+            // adding undone task → revoke confirmation
+            if (!areAllTasksDone(ev)) ev.confirmed = false;
+            saveEvents();
+            tasksList.appendChild(createTaskElement(ev, newTask, tasksList));
+            taskInput.value = '';
+            taskInput.focus();
+            buildAccordion();
+            renderCalendar();
+        });
+
+        taskInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); taskAddBtn.click(); }
+        });
+
+        taskAdd.appendChild(taskInput);
+        taskAdd.appendChild(taskAddBtn);
+        body.appendChild(taskAdd);
+
+        // Toggle
+        header.addEventListener('click', (e) => {
+            if (delBtn.contains(e.target)) return;
+            if (confirmBtn && confirmBtn.contains(e.target)) return;
+            if (badge.contains(e.target) && confirmed) return;
+            body.hidden = !body.hidden;
+            toggle.textContent = body.hidden ? '+' : '−';
+        });
+
+        // Delete event
+        delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            askConfirm(`حذف رویداد «${ev.text}» و تمام تسک‌های آن؟`, () => {
+                const key = `${editingMonth}-${editingDay}`;
+                if (!events[key]) return;
+                events[key].splice(idx, 1);
+                if (events[key].length === 0) delete events[key];
+                saveEvents();
+                buildAccordion();
+                renderCalendar();
+            });
+        });
+
+        item.appendChild(header);
+        item.appendChild(body);
+        return item;
+    }
+
+    function createTaskElement(ev, task, tasksList) {
+        const li = document.createElement('li');
+        li.className = 'task-item' + (task.done ? ' task-done' : '');
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'task-checkbox';
+        cb.checked = task.done;
+
+        const span = document.createElement('span');
+        span.className = 'task-text';
+        span.textContent = task.text;
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'task-del';
+        delBtn.textContent = '×';
+        delBtn.title = 'حذف تسک';
+        delBtn.setAttribute('aria-label', 'حذف تسک');
+
+        cb.addEventListener('change', () => {
+            task.done = cb.checked;
+            li.classList.toggle('task-done', task.done);
+            // If not all tasks done anymore, revoke confirmation
+            if (!areAllTasksDone(ev)) ev.confirmed = false;
+            saveEvents();
+            buildAccordion();
+            renderCalendar();
+        });
+
+        delBtn.addEventListener('click', () => {
+            const ti = ev.tasks.indexOf(task);
+            if (ti > -1) ev.tasks.splice(ti, 1);
+            if (!areAllTasksDone(ev)) ev.confirmed = false;
+            saveEvents();
+            buildAccordion();
+            renderCalendar();
+        });
+
+        li.appendChild(cb);
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        return li;
+    }
+
+    /* ═══════════════ ADD EVENT ═══════════════ */
+    function addEventFromModal() {
+        if (editingMonth === null) return;
+        const text = modalInput.value.trim();
+        if (!text) { modalInput.focus(); return; }
+        const type = modalCategory.value;
+        const key = `${editingMonth}-${editingDay}`;
+        if (!events[key]) events[key] = [];
+        events[key].push({ text, type, tasks: [], confirmed: false });
+        saveEvents();
+        modalInput.value = '';
+        buildAccordion();
+        renderCalendar();
+        modalInput.focus();
+    }
+    modalAddBtn.addEventListener('click', addEventFromModal);
+    modalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addEventFromModal(); }
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalOverlay.hidden) closeModal();
+    });
+
+    /* ═══════════════ SUGGESTION ═══════════════ */
+    const suggestionOverlay = document.getElementById('suggestionOverlay');
+    const suggestionContent = document.getElementById('suggestionContent');
+    const sugDayNum = document.getElementById('sugDayNum');
+    const sugMonthName = document.getElementById('sugMonthName');
+
+    document.getElementById('suggestionBtn').addEventListener('click', () => {
+        if (editingMonth === null) return;
+        const key = `${editingMonth}-${editingDay}`;
+        sugDayNum.textContent = toPersianDigits(editingDay);
+        sugMonthName.textContent = MONTHS[editingMonth].name;
+        suggestionContent.innerHTML = '';
+        renderSuggestions(key);
+        modalOverlay.hidden = true;
+        suggestionOverlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+    });
+
+    function closeSuggestion() {
+        suggestionOverlay.hidden = true;
+        document.body.style.overflow = '';
+        if (editingMonth !== null) modalOverlay.hidden = false;
+    }
+    document.getElementById('suggestionClose').addEventListener('click', closeSuggestion);
+    suggestionOverlay.addEventListener('click', (e) => {
+        if (e.target === suggestionOverlay) closeSuggestion();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !suggestionOverlay.hidden) closeSuggestion();
+    });
+
+    /* ═══════════════ RESET ═══════════════ */
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        askConfirm('همه تغییرات (رویدادها، تسک‌ها و تاییدها) حذف و تقویم به حالت پیش‌فرض بازمی‌گردد. مطمئن هستید؟', () => {
+            try { localStorage.removeItem(STORAGE_EVENTS); } catch (e) {}
+            events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+            saveEvents();
+            renderCalendar();
+        });
+    });
+
+    /* ═══════════════ قالب‌های فنی هر نوع مناسبت ═══════════════ */
+    const TECH_TEMPLATES = {
+        water: {
+            banner: 'مشخصات: سه خروجی از یک طرح: استوری ۱۰۸۰×۱۹۲۰، پست ۱۰۸۰×۱۰۸۰ و بنر شهری ۱:۳ (برای چاپ ۳۰۰dpi و CMYK). فقط یک «عدد قابل‌راستی‌آزمایی» روی طرح بیاید (مثلاً مصرف سرانه استان یا درصد کاهش) و منبع عدد با فونت ریز زیر آن نوشته شود. QR به صفحه‌ای که همان عدد و روش محاسبه را توضیح می‌دهد.\nشاخص: تعداد اسکن QR، ذخیره و اشتراک‌گذاری پست.\nزمان و هزینه: ۳ تا ۵ روز طراحی؛ هزینه کم.',
+            book: 'مشخصات: کتابچه ۱۶ صفحه‌ای A6 با یک مفهوم فنی در هر دو صفحه (مثلاً «کنتور چگونه می‌خواند»، «فشار و نشتی»، «قبض پلکانی»)؛ هر بخش یک آزمایش ۵ دقیقه‌ای خانگی دارد (آزمون رنگ سیفون، آزمون سطل دوش). متن را واحد امور مشترکین و کنترل کیفیت تأیید کنند.\nشاخص: تعداد توزیع، نظرسنجی ۳ پرسشی از خانوار («آزمون را انجام دادید؟»).\nزمان و هزینه: ۳ هفته؛ هزینه کم تا متوسط (چاپ تیراژ پایین یا فقط PDF).',
+            gift: 'مشخصات: ست «حسابدار آب»: ظرف مدرج ۱ لیتری برای اندازه‌گیری دبی شیر و دوش (با کرنومتر)، کارت راهنمای آزمون نشتی و برچسب QR. الهام: بسته‌های «Water Saver Pack» سنگاپور که قرص نشت‌یاب و کیسه کاهنده سیفون می‌دهد.\nشاخص: تعداد ست‌های توزیع‌شده، درصد خانوارهایی که آزمون را انجام دادند.\nزمان و هزینه: ۲ هفته تدارک؛ هزینه متوسط (تیراژ کم و هدفمند).',
+            pack: 'مشخصات: پک نصب‌پذیر برای خانوار هدف: هواده/کاهنده دبی شیر (حدود ۶ لیتر در دقیقه یا کمتر)، دوش کم‌مصرف (حدود ۹ لیتر در دقیقه یا کمتر)، کیسه یا مانع کاهنده حجم سیفون و کارت آموزش. قبل و بعد از نصب، قبض یا قرائت کنتور مقایسه شود. الهام: نصب تجهیز کاهنده در تهران و توزیع نازل کاهنده در قبرس.\nشاخص: تغییر مصرف ماهانه گروه هدف نسبت به گروه شاهد (حداقل ۳ ماه).\nزمان و هزینه: ۱ تا ۲ ماه؛ هزینه متوسط؛ بهتر است به‌صورت پایلوت ۵۰ تا ۱۰۰ خانوار و با تأیید واحد مالی اجرا شود.',
+            pub: 'مشخصات: اینفوگرافیک یک‌صفحه‌ای بر پایه «موازنه آب IWA»: ورودی سیستم، مصرف مجاز (قبض‌شده و بدون قبض)، تلفات ظاهری و تلفات واقعی. عدد «آب بدون درآمد» استان را از واحد مربوطه بگیرید و ساده توضیح دهید (چرا فقط به مشترکین مربوط نیست). پست دوم: «گزارش یک روز میدانی» با عکس.\nشاخص: دسترسی، ذخیره، نقل‌قول رسانه‌ها.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            edu: 'مشخصات: ویدیوی ۶۰ تا ۹۰ ثانیه‌ای «آزمایش» (نه سخنرانی): یک کارشناس آزمون نشتی با کنتور یا اندازه‌گیری دبی دوش را نشان می‌دهد؛ زیرنویس فارسی و یک عدد در پایان. بعد پرسش و پاسخ ۳۰ دقیقه‌ای زنده.\nشاخص: درصد تماشا تا پایان ویدیو، تعداد پرسش‌های ثبت‌شده.\nزمان و هزینه: ۳ روز؛ هزینه کم (فیلم‌برداری با موبایل و میکروفون یقه‌ای).',
+            event: 'مشخصات: نشست ۴۵ دقیقه‌ای در مدرسه یا مسجد با سه ایستگاه عملی (آزمون سیفون، آزمون دوش، خواندن کنتور) به‌جای سخنرانی صرف؛ هر گروه یک «کارنامه آب» تکمیل می‌کند. در پایان، یک تعهد قابل‌پیگیری (مثلاً بازرسی ماهانه شیرها).\nشاخص: تعداد شرکت‌کننده، تعداد تعهدنامه، پیگیری پس از ۳۰ روز.\nزمان و هزینه: ۲ هفته هماهنگی؛ هزینه کم.'
+        },
+        national: {
+            banner: 'مشخصات: طرح ساده و محترمانه برای «{t}» با خط خوانا (نستعلیق یا ثلث برای مذهبی، حروف ساده برای ملی)، رنگ‌های سنتی مناسبت و پیام کوتاه مدیرعامل. اندازه استوری و پست؛ برای مناسبت‌های سوگ از رنگ شاد و جلوه‌های تبلیغاتی پرهیز شود.\nشاخص: تأیید دفتر فرهنگی پیش از انتشار و انتشار هم‌زمان در همه کانال‌ها.\nزمان و هزینه: ۱ تا ۲ روز؛ هزینه کم.',
+            book: 'مشخصات: معرفی ۲ یا ۳ کتاب معتبر درباره «{t}» (با نام ناشر و چکیده ۳ خطی) در کانال‌ها؛ قفسه کوچک در سالن انتظار با شناسنامه هر کتاب.\nشاخص: تعداد امانت یا مشاهده.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            gift: 'مشخصات: در مناسبت‌های شادی: کارت یا نشانک با متن تأییدشده. در مناسبت‌های سوگ: بدون هدیه؛ فقط پیام و یاد. در همه حالت‌ها از بسته‌بندی پلاستیکی پرهیز شود.\nشاخص: رضایت همکاران (نظرسنجی کوتاه).\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            pack: 'مشخصات: در ایام مذهبی: آب بسته‌بندی یا لیوان یک‌بارمصرف جایگزین نشود؛ بهتر است ظرف قابل‌شستشو، مخزن آب سالم و پیام کوتاه صرفه‌جویی استفاده شود. کیفیت آب مخزن با کلر باقیمانده و بازرسی بهداشتی محل کنترل شود.\nشاخص: تعداد ایستگاه آب سالم، گزارش بازرسی بهداشتی.\nزمان و هزینه: ۱ تا ۲ هفته؛ هزینه کم تا متوسط.',
+            pub: 'مشخصات: یک پست تصویری و یک مطلب ۳۰۰ کلمه‌ای برای نشریه داخلی درباره «{t}» با لحن رسمی و آرام؛ منبع تاریخی یا مذهبی ذکر شود.\nشاخص: دسترسی و بازخورد.\nزمان و هزینه: ۲ روز؛ هزینه کم.',
+            edu: 'مشخصات: یک نکته کوتاه و فنی هماهنگ با فضای مناسبت (مثلاً مصرف آب در پذیرایی و مراسم)؛ نکته باید قابل‌اندازه‌گیری باشد، نه شعار (مثل «لیوان دوباره‌مصرف به‌جای یک‌بارمصرف»).\nشاخص: اشتراک‌گذاری کارت.\nزمان و هزینه: ۱ روز؛ هزینه کم.',
+            event: 'مشخصات: مراسم کوچک داخلی یا حضور در برنامه‌های شهری «{t}» با هماهنگی مسئول فرهنگی؛ برنامه حداکثر ۳۰ دقیقه، بدون هزینه‌های پذیرایی پرمصرف.\nشاخص: تعداد شرکت‌کنندگان.\nزمان و هزینه: ۱ هفته؛ هزینه کم.'
+        },
+        kerman: {
+            banner: 'مشخصات: پوستر استانی برای «{t}» با نمادهای واقعی کرمان؛ برای حفظ اصالت از عکس‌های مستند خود شرکت (قنات، تأسیسات، همکاران) استفاده شود. نسخه بنر برای ورودی ساختمان و مراکز خدمات.\nشاخص: انتشار در کانال‌های محلی، بازنشر شهرداری و فرمانداری.\nزمان و هزینه: ۳ روز؛ هزینه کم.',
+            book: 'مشخصات: «روایت آب کرمان» الکترونیکی ۲۰ صفحه‌ای: مصاحبه ۵ دقیقه‌ای با ۸ تا ۱۰ همکار (مقنی، اپراتور، نشت‌یاب، قرائت‌کننده کنتور)، هر نفر یک عکس و یک خاطره. ویراستاری و تأیید خود افراد.\nشاخص: تعداد دانلود، ارسال به رسانه‌ها.\nزمان و هزینه: ۳ تا ۴ هفته؛ هزینه کم.',
+            gift: 'مشخصات: هدیه بومی کم‌هزینه (کارت یا نشانک با تصویر قنات یا گیاه بومی) برای مهمانان «{t}»؛ در صورت امکان از صنایع دستی محلی خریداری شود.\nشاخص: تعداد هدایا و رضایت.\nزمان و هزینه: ۲ هفته؛ هزینه کم تا متوسط.',
+            pack: 'مشخصات: پک معرفی «آب در اقلیم خشک» شامل نقشه یک‌صفحه‌ای منابع آب استان (قنات، چاه، سد) و کارت‌های آموزشی؛ اعداد منابع باید از مرجع رسمی (شرکت آب منطقه‌ای) و با تاریخ گرفته شوند.\nشاخص: توزیع در برنامه‌ها.\nزمان و هزینه: ۲ هفته؛ هزینه متوسط.',
+            pub: 'مشخصات: گزارش تصویری میدانی با مصاحبه همکاران برای «{t}»؛ ساختار: مسئله، کار انجام‌شده، عدد، تصویر. انتشار در کانال‌ها و ارسال برای رسانه‌های محلی.\nشاخص: بازنشر رسانه‌ها.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            edu: 'مشخصات: آموزش با محوریت آب کرمان: چرا آب در اقلیم خشک «سرمایه» است؛ مقایسه سرانه با میانگین کشور و جهان (با منبع)، روش‌های سنتی مثل قنات و راهکارهای امروزی.\nشاخص: تعداد دانش‌آموز یا خانوار تحت پوشش.\nزمان و هزینه: ۲ هفته؛ هزینه کم.',
+            event: 'مشخصات: مشارکت در برنامه استانی «{t}» با هماهنگی فرمانداری یا شهرداری؛ یک غرفه کوچک با نمایش کنتور برش‌خورده و ماکت شبکه توزیع.\nشاخص: تعداد بازدیدکنندگان و تماس‌های ثبت‌شده.\nزمان و هزینه: ۲ هفته؛ هزینه متوسط.'
+        },
+        pr: {
+            banner: 'مشخصات: پوستر تقدیر یا تبریک «{t}» با نام و چهره همکاران یا خبرنگاران (با رضایت کتبی)، نسخه استوری و نسخه چاپی A3 برای تابلو. فقط یک پیام و یک نشان.\nشاخص: پوشش در رسانه‌ها و بازنشر.\nزمان و هزینه: ۲ روز؛ هزینه کم.',
+            book: 'مشخصات: کتابچه دستاوردهای سال (۲۴ صفحه) با ساختار «شاخص، عدد، ذی‌نفع، تصویر»؛ هر دستاورد با یک عدد قابل‌راستی‌آزمایی و منبع. نسخه الکترونیکی برای رسانه‌ها.\nشاخص: دانلود و نقل در گزارش‌های رسانه‌ای.\nزمان و هزینه: ۳ تا ۴ هفته؛ هزینه متوسط.',
+            gift: 'مشخصات: دفترچه یادداشت یا فلش کم‌حجم با نشان آبفا و پیام «{t}»؛ برای مهمانان رسانه‌ای بسته‌بندی ساده و بدون پلاستیک.\nشاخص: تعداد هدایا.\nزمان و هزینه: ۲ تا ۳ هفته؛ هزینه متوسط.',
+            pack: 'مشخصات: پک رسانه‌ای: خبرنامه یک‌صفحه‌ای، ۵ آمار کلیدی استان با منبع، شماره تماس سخنگو و عکس‌های با کیفیت چاپ. محتوا قبل از ارسال از واحدهای تخصصی تأیید شود.\nشاخص: تعداد خبرهای منتشرشده از محتوای پک.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            pub: 'مشخصات: ویژه‌نامه ۴ صفحه‌ای «{t}»: گزارش عملکرد، مصاحبه مدیر، تصویر یک روز کاری. استاندارد ویراستاری و ارجاع به منبع هر عدد.\nشاخص: دسترسی و بازخورد داخلی.\nزمان و هزینه: ۲ هفته؛ هزینه کم.',
+            edu: 'مشخصات: کارگاه ۹۰ دقیقه‌ای ارتباطات بحران: چگونه وقتی آب قطع یا آلودگی گزارش می‌شود در ۳۰ دقیقه اول پیام رسمی بدهیم (قالب: چه شده، چه کرده‌ایم، شهروند چه کند، زمان بعدی اطلاع‌رسانی). تمرین با سناریوی واقعی.\nشاخص: زمان پاسخ‌گویی در تمرین، تعداد شرکت‌کنندگان.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            event: 'مشخصات: نشست صمیمی با اصحاب رسانه و بازدید میدانی کوتاه از یک تأسیسات (تصفیه‌خانه یا مخزن) با راهنمای فنی و زمان پرسش و پاسخ آزاد.\nشاخص: تعداد خبرنگار حاضر و گزارش‌های منتشرشده.\nزمان و هزینه: ۲ هفته؛ هزینه متوسط.'
+        },
+        niro: {
+            banner: 'مشخصات: پوستر مشترک آب و برق برای «{t}» با یک عدد کلیدی مشترک (مثل کاهش مصرف انرژی با کاهش مصرف آب گرم) و پیام همکاری وزارت نیرو؛ هماهنگ با شرکت برق منطقه‌ای.\nشاخص: بازنشر مشترک.\nزمان و هزینه: ۳ روز؛ هزینه کم.',
+            book: 'مشخصات: کتابچه «آب و انرژی در خانه» ۱۲ صفحه‌ای: پیوند آب گرم، پمپاژ و برق؛ روش حساب ساده هزینه آب گرم با دمای ۴۵ تا ۵۰ درجه سانتی‌گراد و پوشش‌دهی لوله‌ها. محتوا با کارشناس مصرف انرژی تأیید شود.\nشاخص: توزیع در مدارس و ادارات.\nزمان و هزینه: ۳ هفته؛ هزینه کم.',
+            gift: 'مشخصات: هدیه کاربردی (کارت یادآور یا دماسنج ساده آب گرم) با نکته انرژی و آب و QR به آموزش.\nشاخص: تعداد توزیع.\nزمان و هزینه: ۲ هفته؛ هزینه کم تا متوسط.',
+            pack: 'مشخصات: پک «خانه هوشمند ساده»: هواده، دماسنج آب، برچسب‌های نکات آب و برق و QR.\nشاخص: تغییر مصرف انرژی و آب گروه هدف در ۳ ماه.\nزمان و هزینه: ۱ ماه؛ هزینه متوسط.',
+            pub: 'مشخصات: اینفوگرافیک مشترک درباره «انرژی نهفته در آب» (انرژی لازم برای استخراج، انتقال، تصفیه و گرم کردن)؛ اعداد را با دفتر مهندسی آب و برق استان تأیید کنید.\nشاخص: دسترسی و بازنشر.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            edu: 'مشخصات: ویدیوی کوتاه «نیم‌ساعت دوش گرم چقدر انرژی می‌خواهد؟» با محاسبه ساده؛ مخاطب با دبی دوش و دمای آب هزینه خود را برآورد می‌کند.\nشاخص: تماشا تا پایان.\nزمان و هزینه: ۳ روز؛ هزینه کم.',
+            event: 'مشخصات: تقدیر از مهندسان و بازدید دانشجویان از یک تأسیسات (تصفیه‌خانه، ایستگاه پمپاژ) برای «{t}»، با راهنمای فنی و رعایت ایمنی (کلاه، کفش ایمن، همراه).\nشاخص: تعداد دانشجو و بازخورد.\nزمان و هزینه: ۲ هفته؛ هزینه کم.'
+        },
+        env: {
+            banner: 'مشخصات: پوستر زیست‌محیطی «{t}» با یک واقعیت مستند در مرکز (مثل فرونشست دشت رفسنجان یا افت سطح آب زیرزمینی با منبع رسمی)؛ رنگ سبز و آبی و بدون اغراق.\nشاخص: ذخیره و بازنشر.\nزمان و هزینه: ۳ روز؛ هزینه کم.',
+            book: 'مشخصات: قفسه کوچک کتاب‌های محیط زیست و آب با معرفی ۵ عنوان؛ برای کودکان، یک کتابچه فعالیت دستی (ساخت آب‌سنج ساده، فیلتر بطری).\nشاخص: امانت یا مشاهده.\nزمان و هزینه: ۲ هفته؛ هزینه کم.',
+            gift: 'مشخصات: هدیه سبز: بذر گیاه بومی کم‌آب (با تأیید منابع طبیعی که گونه مهاجم نباشد) یا کیسه پارچه‌ای. از نهال بدون برنامه نگهداری پرهیز شود؛ تعهد آبیاری با سامانه قطره‌ای یا مشارکت مدرسه.\nشاخص: درصد گیاهان زنده پس از ۳ ماه.\nزمان و هزینه: ۲ هفته؛ هزینه متوسط.',
+            pack: 'مشخصات: پک «شهروند سبز»: بذر، کارت QR، راهنمای کاهش آب و پسماند و برگه ثبت کار روزانه.\nشاخص: بازگشت برگه‌ها.\nزمان و هزینه: ۲ هفته؛ هزینه متوسط.',
+            pub: 'مشخصات: اینفوگرافیک «ارتباط آب و محیط زیست در کرمان»: برداشت از منابع زیرزمینی، فرونشست، پساب و تالاب جازموریان؛ هر عدد با منبع و سال.\nشاخص: بازنشر نهادهای محیط‌زیستی.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            edu: 'مشخصات: کارگاه ۶۰ دقیقه‌ای با دانش‌آموزان: ماکت آبخوان در بطری (شن، ماسه، رس و آب رنگی) برای نشان دادن نفوذ آب و آلودگی؛ پایان با ۳ پرسش.\nشاخص: درصد پاسخ درست پیش و پس از کارگاه.\nزمان و هزینه: ۱ هفته؛ هزینه کم.',
+            event: 'مشخصات: پاکسازی حاشیه رودخانه یا بازدید از تصفیه‌خانه با ایمنی کامل و هماهنگی با محیط زیست و شهرداری؛ ثبت وزن زباله جمع‌آوری‌شده.\nشاخص: تعداد داوطلب و کیلوگرم زباله.\nزمان و هزینه: ۲ هفته؛ هزینه کم.'
+        }
+    };
+    /* ═══════════════ پکیج‌های فنی ویژه مناسبت‌های کلیدی ═══════════════ */
+    const TECH_PACKS = {
+        '0-2': [
+            { title: 'گزارش «ترازنامه آب کرمان» (روز جهانی آب)', desc: 'اینفوگرافیک و گزارش ۴ صفحه‌ای بر پایه موازنه آب IWA: آب تولیدی، مصرف مجاز، تلفات ظاهری و تلفات واقعی. شاخص‌ها: مصرف سرانه، درصد آب بدون درآمد، ساعات قطعی. همه اعداد با سال و منبع داخلی؛ اعدادی که هنوز تأیید نشده‌اند منتشر نشود.', source: 'چارچوب IWA/AWWA؛ گزارش‌های سالانه PUB سنگاپور (۱۴۱ لیتر سرانه در ۱۴۰۲ میلادی ۲۰۲۳)' },
+            { title: 'هدف عددی سرانه: «کرمان ۱۳۰»', desc: 'تعیین هدف عددی ساده مثل کاهش چند لیتر سرانه تا پایان سال و گزارش ماهانه عمومی؛ مثال: ملبورن «Target 155» (از ۱۵۹ به ۱۵۵ لیتر) با تبلیغات و آموزش خانوار. عدد پایه را از دفتر برنامه‌ریزی بگیرید.', source: 'Target 155 ملبورن؛ سنگاپور (هدف ۱۳۰ لیتر تا ۲۰۳۰)' }
+        ],
+        '0-13': [
+            { title: 'پویش «طبیعت را پس بدهیم» با ثبت وزن زباله', desc: 'در کمپین روز طبیعت، ایستگاه آب آشامیدنی پر کردن بطری (کاهش بطری یک‌بارمصرف)، کیسه‌های تفکیک و ثبت وزن زباله جمع‌شده. شاخص: کیلوگرم زباله، تعداد بطری پرشده.', source: 'الگوی ایستگاه‌های پرکن بطری شهرهای اروپایی' }
+        ],
+        '1-27': [
+            { title: 'گزارش شفافیت عملکرد برای روز روابط عمومی', desc: 'انتشار داشبورد ماهانه ساده: شکایات رسیده و میانگین زمان پاسخ، قطعی‌ها و علت، پروژه‌های در دست اجرا. اعداد از سامانه ۱۲۲ و واحدهای عملیاتی. در مناسبت، هدیه نباشد؛ گزارش شفافیت بهترین هدیه به شهروندان است.', source: 'گزارش‌های شفافیت Thames Water و PUB' },
+            { title: 'کارگاه «ارتباط بحران در قطعی و آلودگی آب»', desc: 'تمرین ۹۰ دقیقه‌ای با سناریو: قطعی ناگهانی خط انتقال. قالب پیام: چه شده، تأثیر بر کدام مناطق، شهروند چه کند، زمان بعدی اطلاع. هم‌زمان قالب‌های آماده پیامک، کانال و رسانه محلی.', source: 'تجربه مدیریت بحران ارتباطی کیپ‌تاون (شفافیت درباره شدت بحران باعث کاهش بیشتر مصرف شد)' }
+        ],
+        '2-1': [
+            { title: 'ممیزی آب ادارات (روز بهره‌وری و بهینه‌سازی مصرف)', desc: 'ممیزی ۱ روزه ساختمان‌های اداری: قرائت کنتور شبانه برای نشتی، اندازه‌گیری دبی شیرها، بررسی سیفون‌ها. خروجی: کارت امتیاز ساختمان و ۵ اقدام کم‌هزینه. شاخص: لیتر به‌ازای هر نفر در روز کاری.', source: 'برنامه Water for Schools لندن (کنتورگذاری، تعمیر نشتی و آموزش)' }
+        ],
+        '2-15': [
+            { title: 'نقشه «ردپای آب» محصولات استان', desc: 'اینفوگرافیک ردپای آب محصولات مهم کرمان (پسته، انار، خرما، مرکبات) با دوره و منبع علمی؛ مقایسه با میانگین جهانی. اعداد را با دانشگاه شهید باهنر یا جهاد کشاورزی تطبیق دهید.', source: 'روش Water Footprint Network' },
+            { title: 'ایستگاه «کنتور برش‌خورده و ماکت شبکه»', desc: 'ماکت ساده شبکه توزیع با لوله PVC شفاف، دو شیر و فشارسنج که نشان می‌دهد چرا نشتی کوچک هم افت فشار می‌دهد. مناسب غرفه موقت و مدارس.', source: 'ابتکار آموزشی نمایشگاه‌های علمی' }
+        ],
+        '2-25': [
+            { title: 'هفته صرفه‌جویی: سامانه ثبت «تعهد آب» با QR', desc: 'فرم ساده ثبت سه تعهد (آزمون سیفون، آزمون دوش، بستن شیر هنگام مسواک). پیگیری با پیامک در ۳۰ روز. شاخص: تعداد تعهد و درصد انجام. هزینه تقریباً صفر.', source: 'الگوی «Water Wednesdays» سنگاپور و «آب را بیمه کنیم»' }
+        ],
+        '3-3': [
+            { title: 'ایستگاه‌های آب سالم ایام محرم', desc: 'همکاری با هیئت‌ها: مخزن‌های دارای شیر بهداشتی، ظرف قابل‌شستشو و برچسب «آب سالم» پس از کنترل کلر باقیمانده (طبق استاندارد ملی حدود ۰٫۲ تا ۰٫۸ میلی‌گرم در لیتر؛ با واحد کنترل کیفیت تأیید شود). شاخص: تعداد ایستگاه کنترل‌شده و نتیجه نمونه‌ها.', source: 'تجربه کنترل بهداشتی آب اربعین و مراسم' }
+        ],
+        '4-17': [
+            { title: 'پکیج رسانه‌ای «پشت صحنه آب»', desc: 'یک روز میدانی با خبرنگاران: چاه یا مخزن، ایستگاه پمپاژ، آزمایشگاه کیفیت و گروه نشت‌یابی؛ هر ایستگاه یک سؤال کلیدی و یک عدد. مقدمه: شاخص‌های ساده برای خبرنگاران (سرانه، آب بدون درآمد، ساعت قطعی).', source: 'برنامه‌های بازدید رسانه‌ای شرکت‌های آب بریتانیا' }
+        ],
+        '5-2': [
+            { title: 'نمایشگاه دستاوردهای هفته دولت', desc: 'غرفه با محوریت «پروژه، عدد، نتیجه»: ۵ پروژه شاخص، هر یک با تصویر قبل و بعد، هزینه و تعداد ذی‌نفع. QR به فایل کامل. از شعار کلی پرهیز شود.', source: 'الگوی گزارش دستاورد شرکت‌های آب و فاضلاب' }
+        ],
+        '6-7': [
+            { title: 'بازرسی هیدرانت‌ها با آتش‌نشانی (روز آتش‌نشانی)', desc: 'برنامه مشترک: آزمون فشار و دبی هیدرانت‌های منتخب، به‌روزرسانی نقشه GIS هیدرانت‌ها، رفع نواقص. گزارش عمومی: تعداد بازرسی‌شده و درصد سالم. هماهنگی با آتش‌نشانی و شهرداری ضروری است.', source: 'استاندارد بازرسی هیدرانت (NFPA 291) به‌عنوان مرجع فنی؛ با دستورالعمل داخلی تطبیق دهید' }
+        ],
+        '6-15': [
+            { title: 'آب روستا: مخزن، کلرزنی و قرائت', desc: 'کارگاه ویژه روستایی با مسئول کلرزنی: اندازه‌گیری کلر باقیمانده با کیت DPD، نگهداری مخزن و گزارش نشتی. خروجی: برگه کنترل هفتگی روی مخزن روستا.', source: 'دستورالعمل‌های WHO درباره آب آشامیدنی ایمن در جوامع کوچک' }
+        ],
+        '6-23': [
+            { title: 'روز جهانی شست‌وشوی دست: مصرف آب و بهداشت', desc: 'کارت «۲۰ ثانیه» با تصویر مراحل؛ آزمایش در مدرسه: هر نفر ۲۰ ثانیه دست می‌شوید و دبی شیر (لیتر بر دقیقه) اندازه گرفته می‌شود. نتیجه: شیر با دبی کم هم کارایی بهداشتی را حفظ می‌کند. هدف: دست‌شویی ایمن بدون هدر رفتن آب.', source: 'کمپین جهانی روز شست‌وشوی دست (UNICEF/WHO)' }
+        ],
+        '7-24': [
+            { title: 'کتاب‌خانه آب و گفت‌وگوی مؤلف', desc: 'معرفی ۵ کتاب آب و محیط زیست؛ جلسه گفت‌وگو با یک پژوهشگر منابع آب درباره کرمان. هماهنگی با کتابخانه عمومی و دانشگاه. شاخص: تعداد حاضران و امانت.', source: 'الگوی کتاب‌خوانی عمومی' }
+        ],
+        '7-28': [
+            { title: 'ظرف ۵ دقیقه «سیفون را بشناس» (روز جهانی توالت)', desc: 'نمایش مدل سیفون و آزمون رنگ؛ اینفوگرافیک «هرگز در توالت نریزید»: دستمال مرطوب، گرد و پنبه، روغن. پیام پایه از کمپین «Bin it, don\'t block it»: کاهش ۲۶٪ گرفتگی در شرق لندن و توزیع ۵۱ هزار چربی‌گیر.', source: 'Thames Water؛ UN-Water' },
+            { title: 'کمپین روغن پخت‌وپز', desc: 'قیف و ظرف جمع‌آوری روغن مصرفی در ساختمان‌های اداری و مدارس؛ همکاری با واحد جمع‌آوری برای بازیافت. شاخص: لیتر روغن جمع‌آوری‌شده و کاهش گرفتگی خطوط در نقاط پرتکرار (از سامانه شکایات).', source: 'کمپین‌های FOG شرکت‌های فاضلاب' }
+        ],
+        '8-14': [
+            { title: 'ماکت آبخوان و فرونشست (روز جهانی خاک)', desc: 'ماکت آموزشی: بطری با لایه شن، ماسه و رس و آب رنگی برای نشان دادن نفوذ، برداشت و فرونشست؛ اسپانج یا اسفنج برای مفهوم تراکم. کارگاه ۶۰ دقیقه‌ای برای دانش‌آموزان. شاخص: پیش‌آزمون و پس‌آزمون.', source: 'برنامه‌های آموزش زیرزمینی USGS؛ پژوهش‌های فرونشست رفسنجان' }
+        ],
+        '8-30': [
+            { title: 'یلدا: «شب بلند، مصرف هوشمند»', desc: 'کارت سه‌نکته‌ای برای مهمانی: شست‌وشوی میوه در ظرف و استفاده از آب آن برای گلدان، ظرف‌شویی در دو مرحله (آب‌کشی در ظرف)، پذیرایی با ظرف قابل‌شستشو. شاخص: انتشار و بازنشر.', source: 'ایده پیشنهادی بر پایه راهکارهای ساده کاهش مصرف در مهمانی' }
+        ],
+        '9-5': [
+            { title: 'سالگرد زلزله بم: آب اضطراری خانوار', desc: 'برگه «کیف آب اضطراری»: حداقل ۳ تا ۴ لیتر آب آشامیدنی برای هر نفر در روز برای حداقل ۳ روز، ظرف تمیز و دردار، قرص یا ماده ضدعفونی با دستور مرکز بهداشت، راه‌های دریافت آب در بحران. تمرین ۱۵ دقیقه‌ای ساختمان اداری. شاخص: درصد همکاران دارای کیت.', source: 'توصیه‌های FEMA/Red Cross؛ دستورالعمل‌ها را با مدیریت بحران استان تطبیق دهید' },
+            { title: 'مخزن اضطراری و نقشه شیرهای قطع', desc: 'به‌روزرسانی نقشه شیرهای اصلی و مخازن، فهرست نقاط تأمین آب سیار و آزمایش دوره‌ای مخازن اضطراری؛ گزارش عمومی «آمادگی آب در بحران».', source: 'برنامه‌های مدیریت بحران شرکت‌های آب' }
+        ],
+        '10-13': [
+            { title: 'روز تالاب‌ها: جازموریان و چرخه آب', desc: 'محتوای مشترک با اداره کل محیط زیست درباره تالاب جازموریان؛ اینفوگرافیک «از باران تا تالاب» و توضیح اثر برداشت آب در حوضه. نقشه و اعداد را از مرجع رسمی بگیرید.', source: 'کنوانسیون رامسر؛ روز جهانی تالاب‌ها' }
+        ],
+        '10-12': [
+            { title: 'دهه فجر: «از قنات تا تصفیه‌خانه»', desc: 'سری ۱۰ روزه پست تصویری: هر روز یک دستاورد زیرساختی (طول خط انتقال، ظرفیت تصفیه‌خانه، تعداد مشترک) با عدد و تاریخ و تصویر قبل و بعد. تأیید دفتر فنی ضروری است.', source: 'الگوی گزارش دستاورد شرکت‌ها' }
+        ],
+        '11-5': [
+            { title: 'روز مهندس: مسابقه «مسئله آب»', desc: 'مسابقه فنی داخلی: مسئله واقعی (کاهش آب بدون درآمد در یک منطقه، طراحی مخزن) برای مهندسان جوان و دانشجویان کارآموز؛ داوری بر پایه کاهش هزینه و تلفات. جایزه: انتشار نام و اجرای طرح برتر در یک پایلوت.', source: 'مسابقات نوآوری شرکت‌های آب' },
+            { title: 'سلسله‌گفتار «ده فناوری آب»', desc: 'ده ویدیو ۳ دقیقه‌ای: DMA، کنترل فشار، نشت‌یابی صوتی، کنتور هوشمند AMR/AMI، کلرزنی، لجن فعال و … هر ویدیو یک مسئله، یک روش، یک عدد.', source: 'مستندات آموزشی IWA' }
+        ],
+        '11-15': [
+            { title: 'درختکاری با آبیاری مهندسی‌شده', desc: 'شرط کاشت: تأمین آب (قطره‌ای یا مشارکت مدرسه)، گونه بومی کم‌آب با تأیید منابع طبیعی، فاصله‌گذاری و مالچ. ثبت GPS نهال‌ها و بازدید ماهانه. شاخص: درصد زنده‌مانی پس از ۶ ماه. از کاشت نمایشی بدون نگهداری پرهیز شود.', source: 'راهنماهای xeriscape و منابع طبیعی' }
+        ],
+        '11-24': [
+            { title: 'روز حقوق مصرف‌کننده: «قبض من را بفهم»', desc: 'کارت ۴ مرحله‌ای: خواندن قبض پلکانی، مقایسه با کنتور، ثبت اعتراض، مهلت‌ها. کارگاه کوتاه در مراکز خدمات. شاخص: کاهش تماس‌های تکراری درباره قبض.', source: 'الگوی کارت‌های آموزشی مشترکین' }
+        ]
+    };
+    Object.keys(TECH_PACKS).forEach(function (k) {
+        SUGGESTIONS[k] = (SUGGESTIONS[k] || []).concat(TECH_PACKS[k]);
+    });
+    /* ═══════════════ برنامه آموزش همگانی فنی (۲۳ هفته از ۱۶ آبان ۱۴۰۵) ═══════════════ */
+    const EDU_RAW = [
+        ['حسابداری آب خانه: کنتور و قبض', [
+            ['آزمون سه‌مرحله‌ای نشتی با کنتور', 'ویدیو ۶۰ ثانیه‌ای', 'کم', 'همه شیرها و وسایل را ببندید؛ عدد کنتور را یادداشت کنید، یک ساعت بعد دوباره بخوانید. اگر عدد تغییر کرد یا نشانگر چرخشی کنتور حرکت کرد، نشتی هست. بعد با بستن شیر اصلی ساختمان، نشتی داخل یا بیرون ساختمان را تفکیک کنید.', 'تعداد بازدید و نظرسنجی «آزمون را انجام دادید؟»', 'توصیه‌های رایج شرکت‌های آب (AWWA/EPA)'],
+            ['کارت «قبض پلکانی را بخوانیم»', 'کارت تصویری', 'کم', 'یک مثال عددی ساده: مصرف خانوار چهارنفره در پله‌های تعرفه، سهم هر پله در مبلغ قبض و راه رسیدن به پله پایین‌تر. تعرفه‌ها را از واحد امور مشترکین بگیرید.', 'کاهش تماس‌های تکراری درباره قبض', 'سنگاپور PUB؛ آموزش مشترکین'],
+            ['لایو پرسش‌وپاسخ با کارشناس کنتور', 'لایو ۳۰ دقیقه‌ای', 'کم', 'سه محور: خواندن کنتور، تفاوت کنتور مکانیکی و هوشمند، نحوه اعتراض. پرسش‌ها از قبل جمع شود.', 'تعداد پرسش پاسخ‌داده‌شده', 'تجربه لایو شرکت‌های آبفای ایران']
+        ]],
+        ['توالت و فاضلاب: آنچه نباید در سیفون برود', [
+            ['آزمون رنگ سیفون', 'ویدیو و کارت', 'کم', 'چند قطره رنگ غذایی در مخزن؛ ۱۰ تا ۱۵ دقیقه بدون سیفون صبر کنید. اگر رنگ به کاسه رسید، قطعه لاستیکی (فلاپر) خراب است. تعمیر ۱۰ تا ۱۵ دقیقه‌ای و ارزان.', 'تعداد انجام‌دهندگان و نمونه‌های واقعی', 'EPA Fix a Leak Week'],
+            ['«این‌ها را در سیفون نریزید»', 'اینفوگرافیک', 'کم', 'دستمال مرطوب (حتی نوع «قابل‌شستشو»)، پنبه، گرد، روغن و مواد شیمیایی؛ با توضیح تشکیل «توده چربی و دستمال» (fatberg) در شبکه. پیام: «در سطل زباله بریزید».', 'کاهش شکایات گرفتگی در نقاط پرتکرار', 'کمپین Bin it – Don\'t block it (کاهش ۲۶٪ گرفتگی)'],
+            ['روز جهانی توالت: مسیر فاضلاب', 'ویدیو و بازدید', 'کم', 'انیمیشن ساده یا بازدید کوتاه از تصفیه‌خانه برای مدرسه: ۳ مرحله (آشغالگیر، تصفیه زیستی، گندزدایی). با لحن کودکانه و ایمن.', 'تعداد دانش‌آموز بازدیدکننده', 'Beyond the Drain (Southern Water)']
+        ]],
+        ['آزمایشگاه آب در مدرسه', [
+            ['سنجش TDS و EC آب با دستگاه دستی', 'کارگاه ۴۵ دقیقه‌ای', 'کم', 'مقایسه آب لوله‌کشی، بطری و آب چاه؛ توضیح اینکه TDS بالا لزوماً خطرناک نیست. دستگاه ارزان؛ دانش‌آموز ۳ نمونه اندازه می‌گیرد و جدول پر می‌کند.', 'پیش و پس‌آزمون ۵ سؤالی', 'برنامه‌های آموزش کیفیت آب مدارس'],
+            ['نوار کلر و مفهوم کلر باقیمانده', 'نمایش', 'کم', 'نمایش نوار یا کیت DPD؛ توضیح اینکه کلر باقیمانده تا انتهای شبکه از آلودگی ثانویه جلوگیری می‌کند. محدوده مجاز را از آزمایشگاه شرکت و استاندارد ملی بگیرید.', 'تعداد شرکت‌کننده', 'راهنمای WHO'],
+            ['تور مجازی تصفیه‌خانه', 'ویدیو ۳ دقیقه‌ای', 'کم', 'فیلم‌برداری مرحله‌ای: ورود آب خام، لخته‌سازی، ته‌نشینی، فیلتراسیون، گندزدایی؛ هر مرحله یک جمله و یک عدد (ظرفیت).', 'مشاهده تا پایان', 'مستندات آموزشی تصفیه‌خانه‌ها']
+        ]],
+        ['آب، غذا و ردپای آب', [
+            ['کارت «ردپای آب غذای ایرانی»', 'اینفوگرافیک', 'کم', 'چند غذا و محصول رایج با ردپای آب مستند (گندم، برنج، گوشت قرمز، پنبه) و مقایسه با میانگین جهانی. فقط اعداد منتشرشده معتبر و با سال.', 'بازنشر', 'Water Footprint Network (Mekonnen & Hoekstra)'],
+            ['ضایعات غذا = ضایعات آب', 'کارت و پست', 'کم', 'با یک مثال عددی نشان دهید دور ریختن یک قرص نان یعنی هدر دادن آب مجازی. راهکار: برنامه خرید هفتگی و نگهداری درست.', 'ذخیره پست', 'مطالعات ضایعات غذا (FAO)'],
+            ['کشاورزی کرمان و آب (پسته، خرما)', 'گفت‌وگو با کارشناس', 'کم', 'گفت‌وگوی ۱۵ دقیقه‌ای با کارشناس جهاد کشاورزی درباره آبیاری قطره‌ای و برداشت آب در کرمان؛ بدون قضاوت و فقط با عدد.', 'بازدید پادکست', 'الگوی گفت‌وگوهای تخصصی']
+        ]],
+        ['خاک، آبخوان و فرونشست', [
+            ['ماکت آبخوان در بطری', 'کارگاه ۶۰ دقیقه‌ای', 'کم', 'شن، ماسه، رس و آب رنگی؛ نمایش نفوذ آب، پمپاژ با لوله و فروکش سطح آب؛ توضیح فرونشست با اسفنج فشرده.', 'پیش و پس‌آزمون', 'برنامه‌های آموزشی USGS'],
+            ['نقشه «از باران تا شیر آب» در کرمان', 'اینفوگرافیک', 'کم', 'منابع آب استان (قنات، چاه، سد) و سهم هر کدام با اعداد شرکت آب منطقه‌ای. تأیید رسمی پیش از انتشار.', 'بازنشر نهادها', 'گزارش‌های رسمی منابع آب'],
+            ['فرونشست یعنی چه؟', 'ویدیو ۹۰ ثانیه‌ای', 'کم', 'روایت ساده با تصویر ترک و فروچاله و توضیح اینکه برداشت بی‌رویه علت اصلی است. هماهنگی با زمین‌شناسی.', 'مشاهده', 'پژوهش‌های فرونشست رفسنجان']
+        ]],
+        ['زمستان در راه است: آماده‌سازی انشعاب', [
+            ['ایزوله‌سازی لوله و کنتور', 'ویدیو آموزشی', 'کم', 'برای مناطق سردسیر استان (مثل بافت، سیرجان، بردسیر): پوشش عایق لوله‌ها، جعبه کنتور، خالی‌کردن لوله‌های بیرونی و جلوگیری از ترکیدن. نمایش مرحله‌ای با مواد ارزان.', 'کاهش شکایات ترکیدگی کنتور در یخبندان', 'راهنماهای زمستانی شرکت‌های آب'],
+            ['محل شیر اصلی ساختمان', 'کارت QR', 'کم', 'همه باید محل شیر اصلی را بدانند؛ تصویر نمونه و روش بستن. برای حوادث ترکیدگی داخل ساختمان.', 'تعداد اسکن', 'توصیه‌های عمومی مدیریت بحران'],
+            ['آب گرم و دمای ۴۵ تا ۵۰ درجه', 'پست', 'کم', 'تنظیم دمای آبگرمکن؛ دمای بالاتر انرژی بیشتری می‌برد و خطر سوختگی دارد. هماهنگ با مصرف انرژی.', 'بازنشر', 'راهنمای مصرف انرژی خانه']
+        ]],
+        ['یلدا و مصرف هوشمند در مهمانی', [
+            ['ظرف‌شویی دومرحله‌ای', 'ویدیو', 'کم', 'مقایسه ظرف‌شویی با شیر باز و روش دومرحله‌ای (یک ظرف آب صابون، یک ظرف آب‌کشی)؛ با کرنومتر و ظرف مدرج دبی شیر اندازه گرفته شود.', 'لیتر صرفه‌جویی در نمونه', 'روش‌های Waterwise'],
+            ['استفاده دوباره از آب شست‌وشوی میوه', 'کارت', 'کم', 'آب شست‌وشوی میوه و سبزی برای گلدان و باغچه (بدون مواد شوینده). نکته: فقط در همان روز.', 'ذخیره کارت', 'الگوی استفاده مجدد آب خاکستری ساده'],
+            ['سفره بدون پلاستیک', 'استوری', 'کم', 'ظرف قابل‌شستشو به‌جای یک‌بارمصرف؛ مقایسه آب لازم برای ساخت و دفع. اعداد را با منبع معتبر بیاورید.', 'بازنشر', 'پژوهش‌های چرخه عمر']
+        ]],
+        ['آمادگی در بحران: آب اضطراری خانوار', [
+            ['کیت آب ۷۲ ساعته', 'کارت و چک‌لیست', 'کم', 'حداقل ۳ تا ۴ لیتر آب آشامیدنی برای هر نفر در روز، ظرف تمیز دردار و تاریخ‌گذاری، محل نگهداری. شیوه ضدعفونی طبق دستور مرکز بهداشت.', 'تعداد دانلود چک‌لیست', 'FEMA / Red Cross'],
+            ['تمرین ۱۵ دقیقه‌ای در اداره', 'تمرین', 'کم', 'قطع فرضی آب: چه کسی پیام می‌دهد، آب سیار کجاست، شیر اصلی کجاست. گزارش زمان‌ها.', 'زمان واکنش', 'تمرین‌های مدیریت بحران'],
+            ['یاد بم: درس‌هایی برای شبکه آب', 'گزارش', 'کم', 'روایت مستند از آسیب شبکه آب در زلزله بم و اقدامات مقاوم‌سازی (با تأیید دفتر فنی). عدد و تاریخ دقیق.', 'بازنشر', 'گزارش‌های مدیریت بحران']
+        ]],
+        ['آب و انرژی: دو روی یک سکه', [
+            ['انرژی نهفته در یک لیتر آب', 'اینفوگرافیک', 'کم', 'استخراج، پمپاژ، تصفیه و گرم کردن آب انرژی می‌برد. یک مثال: هزینه برق ایستگاه پمپاژ در ماه (با تأیید واحد مربوطه).', 'بازنشر مشترک با برق', 'مفهوم water-energy nexus'],
+            ['دوش ۵ دقیقه‌ای با کرنومتر', 'چالش', 'کم', 'دبی دوش را با سطل و کرنومتر اندازه بگیرید؛ مقایسه دوش قدیمی با کم‌مصرف (حدود ۹ لیتر در دقیقه یا کمتر). محاسبه صرفه‌جویی ماهانه آب و انرژی.', 'تعداد شرکت‌کنندگان در چالش', 'استاندارد WaterSense (حدود ۷٫۶ لیتر در دقیقه)'],
+            ['عایق لوله آب گرم', 'ویدیو', 'کم', 'روکش فومی ۲ تا ۳ دلاری برای لوله‌های بیرونی؛ جلوگیری از اتلاف حرارت و انتظار طولانی برای آب گرم.', 'مشاهده', 'راهنمای مصرف انرژی']
+        ]],
+        ['پساب و فضای سبز خشک‌پسند', [
+            ['باغچه کم‌آب (xeriscape) برای کرمان', 'اینفوگرافیک', 'کم', 'گونه‌های بومی و سازگار، مالچ و آبیاری عمیق و کم‌تکرار؛ فهرست گیاهان با تأیید منابع طبیعی.', 'بازنشر', 'راهنماهای xeriscape'],
+            ['آبیاری قطره‌ای ارزان', 'ویدیو', 'کم', 'نصب خانگی با لوله و قطره‌چکان؛ زمان آبیاری صبح زود یا غروب برای کاهش تبخیر.', 'مشاهده', 'تجربه‌های آبیاری قطره‌ای'],
+            ['کاربرد مجاز پساب', 'پرسش‌وپاسخ', 'کم', 'در چه شرایطی پساب تصفیه‌شده برای فضای سبز مجاز است و کجا ممنوع؛ متن را واحد تخصصی و بهداشت تأیید کنند.', 'تعداد پرسش‌ها', 'ضوابط بازچرخانی پساب']
+        ]],
+        ['کیفیت آب شرب: بخوانیم آنچه می‌نوشیم', [
+            ['گزارش کیفی آب به زبان ساده', 'اینفوگرافیک', 'کم', 'خواندن گزارش دوره‌ای: کلر باقیمانده، TDS، pH و کدورت؛ محدوده مجاز هر کدام با منبع استاندارد.', 'بازنشر', 'استاندارد ملی ۱۰۵۳ و راهنمای WHO'],
+            ['آب لوله‌کشی یا بطری؟', 'مقایسه', 'کم', 'ساده و بدون تبلیغ: هزینه، کیفیت، پسماند پلاستیک و مسئولیت کنترل کیفیت. اعداد با منبع.', 'ذخیره', 'مقایسه‌های مستقل آب بطری'],
+            ['فیلتر خانگی: چه زمانی لازم است؟', 'کارت', 'کم', 'در بیشتر شبکه‌ها آب سالم است؛ فیلتر بد نگهداری‌شده می‌تواند آلوده شود. مشاوره: شماره تماس آزمایشگاه برای نمونه‌برداری.', 'تعداد تماس‌ها', 'توصیه‌های WHO']
+        ]],
+        ['کودکان و مهندسی آب', [
+            ['ساخت فیلتر آب از بطری', 'کارگاه', 'کم', 'لایه‌های پنبه، شن، ماسه و زغال؛ آب گل‌آلود شفاف می‌شود، اما برای آشامیدن مناسب نیست و باید توضیح داده شود.', 'پیش و پس‌آزمون', 'برنامه Water Explorers (Global Action Plan)'],
+            ['مسابقه ماکت شبکه توزیع', 'مسابقه', 'کم', 'ماکت با لوله PVC شفاف: ساخت مدل شبکه، نشتی و شیر قطع. داوری بر پایه خلاقیت و درستی علمی.', 'تعداد تیم', 'مسابقات STEM مدارس'],
+            ['نگهبانان جوان آب', 'طرح مدرسه‌ای', 'متوسط', 'گروه ۱۰ نفره با آموزش و ماموریت بازدید ماهانه مدرسه و ثبت نشتی؛ گزارش به مدیر. گواهی و پایش.', 'تعداد نشتی تعمیرشده', 'الگوی همیار آب و نگهبانان جوان آب']
+        ]],
+        ['تالاب‌ها و پایداری منابع', [
+            ['جازموریان و ما', 'اینفوگرافیک', 'کم', 'نقشه حوضه، منابع تغذیه و تهدیدها؛ با اداره کل محیط زیست و منابع طبیعی. فقط با داده رسمی.', 'بازنشر', 'کنوانسیون رامسر'],
+            ['ردپای آب شهر ما', 'کارت', 'کم', 'مصرف سرانه استان در مقایسه با میانگین کشور و جهان (با سال و منبع).', 'بازنشر', 'آمار رسمی صنعت آب'],
+            ['گفت‌وگو درباره چرخه آب', 'لایو', 'کم', 'گفت‌وگوی ۳۰ دقیقه‌ای با کارشناس هواشناسی و منابع آب درباره بارش و تغذیه.', 'مشاهده', 'گفت‌وگوهای علمی']
+        ]],
+        ['دهه فجر: از قنات تا تصفیه‌خانه', [
+            ['تاریخ شفاهی آب', 'مصاحبه', 'کم', 'مصاحبه ۵ دقیقه‌ای با مقنی یا پیشکسوت درباره قنات، تقسیم آب و تغییرات؛ ضبط صوت و عکس.', 'تعداد مصاحبه', 'پروژه‌های تاریخ شفاهی'],
+            ['«پیش و پس» زیرساخت', 'پست', 'کم', 'تصویر قدیم و جدید یک تأسیسات با عدد (ظرفیت، تعداد مشترک). تأیید دفتر فنی.', 'بازنشر', 'گزارش دستاورد'],
+            ['خط زمان آب کرمان', 'اینفوگرافیک', 'کم', 'نقاط عطف: قنات‌ها، سدها، تصفیه‌خانه‌ها؛ با سال و منبع.', 'بازنشر', 'تاریخ آب ایران']
+        ]],
+        ['پشت صحنه شبکه: DMA و نشت‌یابی', [
+            ['DMA یعنی چه؟', 'اینفوگرافیک', 'کم', 'شبکه به ناحیه‌های اندازه‌گیری مستقل تقسیم می‌شود؛ جریان ورودی هر ناحیه با کنتور کنترل می‌شود. با «حداقل جریان شبانه» (حدود ساعت ۲ تا ۴ بامداد) تلفات تخمین زده می‌شود.', 'بازنشر', 'مستندات IWA'],
+            ['یک شب با گروه نشت‌یابی', 'ویدیو', 'کم', 'همراهی با گروه: گوشی نشت‌یاب صوتی، کورلیتور، علامت‌گذاری و ترمیم. با رعایت ایمنی و تأیید.', 'مشاهده', 'مستندهای شرکت‌های آب'],
+            ['فشار و تلفات', 'کارت', 'کم', 'کاهش فشار (در حد مجاز) تلفات و ترکیدگی را کم می‌کند؛ مثال مدیریت فشار در شبکه‌ها.', 'بازنشر', 'تجربه کیپ‌تاون: مدیریت فشار']
+        ]],
+        ['مهندسی آب: از چاه تا شیر', [
+            ['ده فناوری آب', 'ویدیو ۳ دقیقه‌ای', 'متوسط', 'DMA، نشت‌یابی، کنتور هوشمند، کلرزنی، لجن فعال و … هر ویدیو یک مسئله، یک روش و یک عدد.', 'مشاهده', 'IWA'],
+            ['مسابقه «مسئله آب»', 'مسابقه', 'کم', 'مسئله واقعی برای دانشجویان و مهندسان جوان؛ داوری بر پایه کاهش تلفات و هزینه.', 'تعداد طرح', 'مسابقات نوآوری'],
+            ['کنتور هوشمند AMR/AMI', 'اینفوگرافیک', 'کم', 'قرائت از راه دور، کشف نشتی و کاهش خطای انسانی؛ مزایا و محدودیت‌ها بدون تبلیغ.', 'بازنشر', 'پروژه‌های ملی']
+        ]],
+        ['ماه رمضان: اعتدال در مصرف', [
+            ['نکته‌های مصرف در سحر و افطار', 'کارت', 'کم', 'پذیرایی و ظرف‌شویی با آب کمتر؛ پیام با تأیید دفتر فرهنگی و همراهی روحانیون محل.', 'بازنشر', 'برنامه‌های هماهنگ با روحانیون'],
+            ['ایستگاه آب سالم در مساجد', 'اقدام میدانی', 'متوسط', 'کنترل مخزن و کلر باقیمانده مساجد پرتردد؛ نصب برچسب آموزشی و شماره تماس.', 'تعداد مساجد کنترل‌شده', 'کنترل بهداشتی آب'],
+            ['نذری بدون هدر رفت', 'کارت', 'کم', 'ظرف قابل‌شستشو و طرح شست‌وشوی دومرحله‌ای برای آشپزخانه‌های نذری.', 'بازنشر', 'راهکارهای آشپزخانه عمومی']
+        ]],
+        ['درختکاری و آب', [
+            ['آبیاری مهندسی‌شده نهال', 'ویدیو', 'کم', 'قطره‌ای، مالچ، گودال آبگیر و آب‌دهی صبح زود.', 'درصد زنده‌مانی', 'راهنماهای کاشت'],
+            ['ثبت و پایش نهال', 'پروژه', 'کم', 'ثبت مختصات و شماره نهال و بازدید ماهانه.', 'درصد زنده‌مانی ۶ ماهه', 'پروژه‌های پایش'],
+            ['گونه بومی کم‌آب', 'اینفوگرافیک', 'کم', 'فهرست گونه‌های مناسب کرمان با تأیید منابع طبیعی و کم‌آب بودن.', 'بازنشر', 'راهنماهای منابع طبیعی']
+        ]],
+        ['خانه‌تکانی کم‌مصرف', [
+            ['فرش و پنجره بدون هدر رفت', 'کارت', 'کم', 'استفاده از سطل و پارچه، شست‌وشوی فشار پایین، پرهیز از شلنگ باز.', 'بازنشر', 'پویش‌های خانه‌تکانی (خوزستان)'],
+            ['چک‌لیست قبل از سفر', 'چک‌لیست', 'کم', 'بستن شیر اصلی، بررسی کنتور، خالی‌کردن لوله‌های بیرونی.', 'دانلود', 'توصیه‌های عمومی'],
+            ['آزمون قبل از نوروز', 'چالش', 'کم', 'آزمون ۳ دقیقه‌ای سیفون و شیر؛ ثبت نتیجه با هشتگ.', 'تعداد شرکت‌کننده', 'الگوی پویش‌های مردمی']
+        ]],
+        ['نوروز ۱۴۰۶: مسافر و میزبان', [
+            ['راهنمای میزبان نوروزی', 'کارت', 'کم', 'پذیرایی با مصرف کمتر، ظرف قابل‌شستشو و نکته‌های سفره هفت‌سین.', 'بازنشر', 'الگوهای سفر پایدار'],
+            ['روز جهانی آب (۲ فروردین ۱۴۰۶)', 'پویش', 'کم', 'انتشار «ترازنامه آب کرمان» با اعداد تأییدشده و هدف سال.', 'دسترسی', 'IWA'],
+            ['مسافر هوشمند', 'استوری', 'کم', 'اصول مصرف در مسافرت و پیام اضطراری شرکت.', 'بازنشر', 'راهنماهای سفر']
+        ]],
+        ['روز طبیعت: پاکسازی و آب', [
+            ['ایستگاه پرکن بطری', 'اقدام میدانی', 'متوسط', 'مخزن آب سالم با شیر بهداشتی و نظارت کلر؛ کاهش بطری یک‌بارمصرف.', 'تعداد بطری پرشده', 'ایستگاه‌های پرکن اروپا'],
+            ['وزن‌کشی زباله', 'پویش', 'کم', 'کیسه‌های تفکیک و ترازو؛ ثبت وزن زباله جمع‌آوری‌شده.', 'کیلوگرم زباله', 'پویش‌های پاکسازی'],
+            ['ردپای پیک‌نیک', 'کارت', 'کم', 'مصرف آب و پسماند در پیک‌نیک؛ ظرف قابل‌شستشو و بازگرداندن زباله.', 'بازنشر', 'قوانین اخلاقی طبیعت‌گردی']
+        ]],
+        ['آزمون هفته: نشتی در خانه و محله', [
+            ['هفته «نشتی را پیدا کن»', 'پویش', 'کم', 'چالش هفتگی: آزمون سیفون و کنتور؛ ثبت نتیجه و تعمیر؛ قرعه‌کشی یک هدیه آموزشی.', 'تعداد نشتی ثبت‌شده', 'Fix a Leak Week'],
+            ['کارت تعمیر ۱۰ دقیقه‌ای', 'ویدیو', 'کم', 'تعویض فلاپر سیفون و واشر شیر؛ ابزار ساده و هزینه کم.', 'مشاهده', 'EPA'],
+            ['تعمیرکار محله', 'همکاری', 'کم', 'فهرست لوله‌کش‌های مورد تأیید برای تعمیر ارزان؛ با اتحادیه هماهنگ شود.', 'تعداد تعمیرات', 'همکاری با اصناف']
+        ]],
+        ['آمادگی تابستان: قبل از اوج مصرف', [
+            ['برنامه تابستانی خانوار', 'کارت', 'کم', 'زمان آبیاری، کولر آبی، استخر و شست‌وشوی خودرو. شاخص: لیتر در روز.', 'بازنشر', 'برنامه‌های تابستانی PUB'],
+            ['کولر آبی بدون هدر رفت', 'ویدیو', 'کم', 'شناور، پمپ، آب‌گیری و تخلیه؛ ارزش پوشش و شیر کنترل.', 'مشاهده', 'راهنماهای فنی کولر'],
+            ['پیام اضطراری اوج مصرف', 'قالب پیام', 'کم', 'قالب‌های آماده برای اطلاع‌رسانی افت فشار و قطعی؛ شفافیت درباره شدت مسئله.', 'زمان پاسخ‌گویی', 'تجربه کیپ‌تاون (شفافیت باعث کاهش بیشتر مصرف شد)']
+        ]]
+    ];
+    function eduWeekLabel(i) {
+        /* هفته i (۰-پایه) از ۱۶ آبان ۱۴۰۵، شنبه تا جمعه */
+        const len = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
+        let m = 7, d = 16 + i * 7;
+        while (d > len[m % 12]) { d -= len[m % 12]; m++; }
+        let e = d + 6, m2 = m;
+        while (e > len[m2 % 12]) { e -= len[m2 % 12]; m2++; }
+        const names = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+        const f = n => String(n).replace(/\d/g, x => '۰۱۲۳۴۵۶۷۸۹'[x]);
+        const yr = (m >= 12 ? ' ۱۴۰۶' : '');
+        return f(d) + ' ' + names[m % 12] + (m !== m2 ? '' : '') + ' تا ' + f(e) + ' ' + names[m2 % 12] + (m2 >= 12 ? ' ۱۴۰۶' : '');
+    }
+    const TECH_EDU = EDU_RAW.map(function (w, i) {
+        return {
+            label: eduWeekLabel(i), theme: w[0],
+            ideas: w[1].map(function (x) { return { t: x[0], f: x[1], c: x[2], m: x[3], k: x[4], r: x[5] }; })
+        };
+    });
+    /* ═══════════════ CONFIRM (جایگزین confirm مرورگر) ═══════════════ */
+    const confirmOverlay = document.getElementById('confirmOverlay');
+    const confirmMsg = document.getElementById('confirmMsg');
+    let confirmYes = null;
+    function askConfirm(msg, onYes) {
+        confirmMsg.textContent = msg;
+        confirmYes = onYes;
+        confirmOverlay.hidden = false;
+    }
+    function closeConfirm() { confirmOverlay.hidden = true; confirmYes = null; }
+    document.getElementById('confirmOk').addEventListener('click', () => { const f = confirmYes; closeConfirm(); if (f) f(); });
+    document.getElementById('confirmCancel').addEventListener('click', closeConfirm);
+    confirmOverlay.addEventListener('click', (e) => { if (e.target === confirmOverlay) closeConfirm(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !confirmOverlay.hidden) closeConfirm(); });
+
+    /* ═══════════════ TODAY / UPCOMING ═══════════════ */
+    function todayJalali() {
+        try {
+            const p = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+            const g = (t) => parseInt(p.find(x => x.type === t).value, 10);
+            return { y: g('year'), m: g('month') - 1, d: g('day') };
+        } catch (e) { return null; }
+    }
+    const TODAY = todayJalali();
+    function isToday(m, d) { return !!TODAY && TODAY.y === 1405 && TODAY.m === m && TODAY.d === d; }
+
+    function renderUpcoming() {
+        const box = document.getElementById('upcoming');
+        box.innerHTML = '';
+        if (!TODAY || TODAY.y !== 1405) { box.hidden = true; return; }
+        const items = [];
+        let m = TODAY.m, d = TODAY.d, count = 0;
+        while (count <= 30 && m < 12) {
+            getEventsForDay(m, d).forEach(ev => items.push({ m, d, ev }));
+            d++; count++;
+            if (d > MONTHS[m].days) { d = 1; m++; }
+        }
+        box.hidden = false;
+        const title = document.createElement('div');
+        title.className = 'up-title';
+        title.textContent = 'مناسبت‌های ۳۰ روز آینده';
+        box.appendChild(title);
+        if (!items.length) {
+            const e = document.createElement('div'); e.className = 'up-empty'; e.textContent = 'مناسبتی ثبت نشده است.'; box.appendChild(e); return;
+        }
+        const list = document.createElement('div');
+        list.className = 'up-list';
+        items.forEach(it => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'up-chip ' + (it.ev.type || 'national') + (it.ev.confirmed ? ' confirmed' : '');
+            const dt = document.createElement('b');
+            dt.textContent = toPersianDigits(it.d) + ' ' + MONTHS[it.m].name;
+            const tx = document.createElement('span');
+            tx.textContent = (it.ev.u ? '⚠ ' : '') + it.ev.text;
+            b.appendChild(dt); b.appendChild(tx);
+            b.addEventListener('click', () => { currentMonth = it.m; buildMonthButtons(); renderCalendar(); openModal(it.m, it.d); });
+            list.appendChild(b);
+        });
+        box.appendChild(list);
+    }
+
+    /* ═══════════════ SUGGESTION GENERATOR ═══════════════ */
+    const IDEA_KINDS = [
+        ['banner', '🎨', 'بنر و پوستر'], ['book', '📚', 'طرح کتاب'], ['gift', '🎁', 'هدیه اداری'],
+        ['pack', '📦', 'پک تبلیغاتی'], ['pub', '📰', 'نشریه و محتوای مکتوب'], ['edu', '🎓', 'آموزش همگانی'], ['event', '🎪', 'رویداد و همایش']
+    ];
+    const IDEA_TEMPLATES = TECH_TEMPLATES;
+    function shortTitle(t) { return String(t).split(' — ')[0].replace(/^★\s*/, '').replace(/\s*\(.*?\)\s*$/, ''); }
+
+    function renderSuggestions(key) {
+        suggestionContent.innerHTML = '';
+        const specific = SUGGESTIONS[key] || [];
+        const dayEvents = events[key] || [];
+        if (specific.length) {
+            const h = document.createElement('div'); h.className = 'sug-group'; h.textContent = 'ایده‌های ثبت‌شده برای این روز';
+            suggestionContent.appendChild(h);
+            specific.forEach(item => {
+                const div = document.createElement('div'); div.className = 'suggestion-item';
+                const h4 = document.createElement('h4'); h4.textContent = '📌 ' + item.title;
+                const p = document.createElement('p'); p.textContent = item.desc;
+                const src = document.createElement('span'); src.className = 'suggestion-source'; src.textContent = '🔍 منبع الهام: ' + item.source;
+                div.appendChild(h4); div.appendChild(p); div.appendChild(src);
+                suggestionContent.appendChild(div);
+            });
+        }
+        if (!dayEvents.length) {
+            if (!specific.length) {
+                const no = document.createElement('div'); no.className = 'no-suggestion';
+                no.textContent = 'برای این روز مناسبتی ثبت نشده است. ابتدا یک رویداد اضافه کنید تا فهرست پیشنهادها ساخته شود.';
+                suggestionContent.appendChild(no);
+            }
+            return;
+        }
+        dayEvents.forEach(ev => {
+            const tpl = IDEA_TEMPLATES[ev.type] || IDEA_TEMPLATES.national;
+            const t = shortTitle(ev.text);
+            const h = document.createElement('div'); h.className = 'sug-group'; h.textContent = 'فهرست پیشنهاد برای: ' + t;
+            suggestionContent.appendChild(h);
+            IDEA_KINDS.forEach(k => {
+                const div = document.createElement('div'); div.className = 'suggestion-item kind';
+                const h4 = document.createElement('h4'); h4.textContent = k[1] + ' ' + k[2];
+                const p = document.createElement('p'); p.textContent = tpl[k[0]].replace(/\{t\}/g, t);
+                div.appendChild(h4); div.appendChild(p);
+                suggestionContent.appendChild(div);
+            });
+            const note = document.createElement('span'); note.className = 'suggestion-source';
+            note.textContent = 'قالب فنی پیشنهادی؛ اعداد و تعرفه‌ها را با واحد تخصصی، بودجه و شرایط استان تطبیق دهید';
+            suggestionContent.appendChild(note);
+        });
+    }
+
+    /* ═══════════════ EDU PLAN ═══════════════ */
+    const EDU_WEEKS = TECH_EDU;
+
+    /* ═══════════════ EXTRA SUGGESTIONS (با الهام از عنوان خبرها؛ جزئیات اجرا را از همان شرکت‌ها استعلام کنید) ═══════════════ */
+    const EXTRA_SUGGESTIONS = {
+        '7-13': [
+            { title: 'طرح «همیار آب» در مدارس شهر', desc: 'انتخاب یک دانش‌آموز در هر کلاس به عنوان همیار آب برای یادآوری بستن شیرها و گزارش چکه؛ دریافت کارت و گواهی پایان سال.', source: 'الهام از عنوان خبر «آغاز طرح همیار آب در مدارس» (کهگیلویه و بویراحمد)' },
+            { title: 'نگهبانان جوان آب', desc: 'گروه ۱۰ نفره دانش‌آموزی با آموزش یک‌ساعته و ماموریت ساده: بازدید از مدرسه و گزارش نشتی.', source: 'الهام از گزارش یونیسف درباره نگهبانان جوان آب در بیرجند' }
+        ],
+        '7-28': [
+            { title: 'نمایش و بازدید «بعد از سیفون چه می‌شود؟»', desc: 'بازدید دانش‌آموزان از تصفیه‌خانه فاضلاب یا نمایش کوتاه درباره مسیر فاضلاب؛ بدون جزئیات ناخوشایند و با زبان کودکانه.', source: 'الهام از «Beyond the Drain» (Southern Water) و «What happens after you flush» (شهر Roseville)' }
+        ],
+        '8-9': [
+            { title: 'ابتکار بانوان آبفا برای فرهنگ‌سازی', desc: 'گروه بانوان شرکت، آموزش مصرف بهینه را در محافل خانوادگی و مدارس دخترانه ارائه می‌دهند؛ با همکاری سمن‌های زیست‌محیطی.', source: 'الهام از عنوان خبر ابتکار بانوان آبفای اصفهان و همکاری ۲۰ سمن زیست‌محیطی' }
+        ],
+        '8-14': [
+            { title: 'پویش «آب را دریابیم» / «آب را بیمه کنیم»', desc: 'یک پویش مردمی با هشتگ و فراخوان محتوا؛ مخاطب سه کار ساده انجام می‌دهد و تصویرش را منتشر می‌کند.', source: 'الهام از عنوان پویش‌های «آب را دریابیم» (قزوین) و «آب را بیمه کنیم»' }
+        ],
+        '8-16': [
+            { title: 'مسابقه ویدیوی کوتاه دانشجویی', desc: 'فراخوان ویدیوی ۶۰ ثانیه‌ای با موضوع صرفه‌جویی؛ داوری توسط کارشناسان و دانشجویان رشته آب.', source: 'الهام از مسابقه ویدیویی SPAN مالزی برای آگاهی‌رسانی آب' }
+        ],
+        '8-25': [
+            { title: 'مدرسه فصلی آب و فاضلاب ویژه روحانیون و فرهنگیان', desc: 'کارگاه یک‌روزه برای ائمه جماعات و معلمان تا پیام صرفه‌جویی را در مسجد و مدرسه منتقل کنند.', source: 'الهام از عنوان خبر نخستین مدرسه فصلی آب و فاضلاب ویژه روحانیون (اصفهان)' }
+        ],
+        '9-22': [
+            { title: 'روایت فرهنگ سقایی و ارزش آب', desc: 'نشست یا محتوای روایی در ایام ولادت حضرت عباس (ع) درباره سقایی، با لحن محترمانه و بدون ابزار تبلیغاتی.', source: 'ایده پیشنهادی (با الهام از برنامه‌های هیئتی ایام محرم در فارس)' }
+        ],
+        '10-13': [
+            { title: 'گفت‌وگو با کارشناس محیط زیست درباره تالاب‌ها', desc: 'پادکست یا لایو مشترک با اداره کل محیط زیست و اینفوگرافیک چرخه آب.', source: 'ایده پیشنهادی' }
+        ],
+        '11-24': [
+            { title: 'نصب یا توزیع تجهیز کاهنده مصرف', desc: 'عرضه یا نصب رایگان یا یارانه‌ای هواده برای گروه هدف (مدارس، مساجد، خانوارهای پرمصرف) به عنوان طرح پایلوت کم‌هزینه.', source: 'الهام از نصب ۳۰۰ هزار تجهیز کاهنده در تهران و توزیع رایگان نازل کاهنده در قبرس (عنوان خبرها)' },
+            { title: 'خانه‌تکانی با مصرف بهینه آب', desc: 'پویش پیش از نوروز با کارت راهنمای خانه‌تکانی کم‌مصرف و مسابقه عکس.', source: 'الهام از عنوان خبر پویش «خانه‌تکانی با مصرف بهینه آب» (خوزستان)' }
+        ],
+        '2-25': [
+            { title: 'پاداش برای مشترکین خوش‌مصرف', desc: 'تقدیر یا تخفیف نمادین برای مشترکینی که مصرفشان از الگو کمتر است؛ نیازمند مجوز مالی شرکت.', source: 'الهام از عنوان خبر پاداش مشترکین خوش‌مصرف در مازندران' }
+        ]
+    };
+    Object.keys(EXTRA_SUGGESTIONS).forEach(function (k) { SUGGESTIONS[k] = (SUGGESTIONS[k] || []).concat(EXTRA_SUGGESTIONS[k]); });
+    const EDU_KEY = 'abfa_edu_v1';
+    let eduState = {};
+    function loadEdu() { try { eduState = JSON.parse(localStorage.getItem(EDU_KEY) || '{}') || {}; } catch (e) { eduState = {}; } }
+    function saveEdu() { try { localStorage.setItem(EDU_KEY, JSON.stringify(eduState)); } catch (e) {} }
+    function renderEdu() {
+        const root = document.getElementById('eduWeeks');
+        root.innerHTML = '';
+        let total = 0, done = 0;
+        EDU_WEEKS.forEach((w, wi) => {
+            const card = document.createElement('article');
+            card.className = 'edu-week';
+            const head = document.createElement('div'); head.className = 'edu-head';
+            const lab = document.createElement('span'); lab.className = 'edu-label'; lab.textContent = w.label;
+            const th = document.createElement('h3'); th.textContent = w.theme;
+            head.appendChild(lab); head.appendChild(th);
+            card.appendChild(head);
+            w.ideas.forEach((id, ii) => {
+                const k = wi + '-' + ii;
+                total++; if (eduState[k]) done++;
+                const row = document.createElement('label'); row.className = 'edu-idea' + (eduState[k] ? ' done' : '');
+                const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!eduState[k];
+                cb.addEventListener('change', () => { eduState[k] = cb.checked; saveEdu(); renderEdu(); });
+                const body = document.createElement('div'); body.className = 'edu-body';
+                const tt = document.createElement('div'); tt.className = 'edu-t'; tt.textContent = id.t;
+                const tags = document.createElement('div'); tags.className = 'edu-tags';
+                const f = document.createElement('span'); f.textContent = id.f;
+                const c = document.createElement('span'); c.textContent = 'هزینه ' + id.c;
+                tags.appendChild(f); tags.appendChild(c);
+                body.appendChild(tt); body.appendChild(tags);
+                [['روش اجرا', id.m], ['شاخص سنجش', id.k], ['مرجع و الهام', id.r]].forEach(function (p) {
+                    if (!p[1]) return;
+                    const dd = document.createElement('div'); dd.className = 'edu-d';
+                    const b = document.createElement('b'); b.textContent = p[0] + ': ';
+                    dd.appendChild(b); dd.appendChild(document.createTextNode(p[1]));
+                    body.appendChild(dd);
+                });
+                row.appendChild(cb); row.appendChild(body);
+                card.appendChild(row);
+            });
+            root.appendChild(card);
+        });
+        document.getElementById('eduProgress').textContent = toPersianDigits(done) + ' از ' + toPersianDigits(total) + ' ایده انجام شده';
+    }
+
+    /* ═══════════════ TABS ═══════════════ */
+    function showTab(name) {
+        document.getElementById('calendarPanel').hidden = name !== 'calendar';
+        document.getElementById('eduPanel').hidden = name !== 'edu';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+
+    /* ═══════════════ ENGINE فاز ۱: موتور پیشنهاد + داده نمونه + برنامه معکوس ═══════════════ */
+    (function () {
+        const YD = 365;
+        const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+        const dayIndex = (m, d) => { let s = 0; for (let i = 0; i < m; i++) s += MONTHS[i].days; return s + d - 1; };
+        const fromIndex = (i) => { let yr = 0; while (i < 0) { i += YD; yr--; } while (i >= YD) { i -= YD; yr++; } let m = 0; while (i >= MONTHS[m].days) { i -= MONTHS[m].days; m++; } return { m, d: i + 1, yr }; };
+        const fmt = (f) => toPersianDigits(f.d) + ' ' + MONTHS[f.m].name + (f.yr ? ' (' + (f.yr < 0 ? 'سال قبل' : 'سال بعد') + ')' : '');
+        const t0 = () => (TODAY && TODAY.y === 1405) ? dayIndex(TODAY.m, TODAY.d) : 0;
+
+        /* آداپتور داده؛ بعداً با CsvAdapter / ApiAdapter با همین رابط جایگزین می‌شود */
+        const SimAdapter = {
+            label: 'داده نمونه (شبیه‌سازی)',
+            read(i, sc) {
+                const w = 2 * Math.PI / YD, n = (k) => (Math.sin(i * 12.9898 * k) * 43758.5453) % 1;
+                if (sc === 'summer') i = 125;
+                let p = 188 + 42 * Math.cos(w * (i - 125)) + 6 * n(1);
+                let r = 52 + 20 * Math.cos(w * (i - 45)) + 2 * n(2);
+                let c = 40 + 25 * Math.cos(w * (i - 125)) + 8 * n(3);
+                if (sc === 'drought') { p += 32; r -= 24; c += 20; }
+                return { percap: Math.round(p), reserve: Math.round(r), calls: Math.round(c) };
+            }
+        };
+        const isHot = (s) => s.percap >= 215 || s.reserve < 45;
+        const SOLEMN = /شهادت|وفات|رحلت|عاشورا|تاسوعا|اربعین|سوگ|عزا|ضربت|شام غریبان|مصیبت/;
+
+        /* کتابخانه ایده ساختاریافته: a=مخاطب، c=هزینه(۱-۳)، l=روز لازم، tone، ty=نوع رویداد مرتبط، w=وابسته به آب */
+        const IDEAS = [
+            { t: 'آزمون سه‌مرحله‌ای نشتی با کنتور (ویدیو ۶۰ ثانیه‌ای)', k: '🎓', a: ['families', 'youth'], c: 1, l: 5, tone: 'any', ty: ['water', 'env', 'pr'], w: 1, kpi: 'درصد تماشا تا پایان؛ تعداد گزارش نشتی ثبت‌شده' },
+            { t: 'لایو پرسش‌وپاسخ با کارشناس کنتور و قبض', k: '🎙', a: ['families', 'media'], c: 1, l: 5, tone: 'any', ty: ['water', 'pr', 'kerman'], w: 0, kpi: 'تعداد پرسش پاسخ‌داده‌شده؛ کاهش تماس‌های تکراری قبض' },
+            { t: 'اینفوگرافیک «موازنه آب» و عدد آب بدون درآمد استان', k: '📊', a: ['media', 'youth', 'all'], c: 1, l: 7, tone: 'any', ty: ['water', 'env', 'pr', 'niro'], w: 1, kpi: 'دسترسی و ذخیره پست؛ بازنشر رسانه‌ها' },
+            { t: 'داستان داده: «مصرف سرانه این هفته در شهر شما»', k: '📈', a: ['media', 'youth', 'all'], c: 1, l: 3, tone: 'any', ty: ['water', 'env', 'kerman', 'pr'], w: 1, kpi: 'تعامل پست؛ تعداد بازدید صفحه جزئیات' },
+            { t: 'مسابقه نقاشی «آب، میراث کرمان» با نشان میراب کوچک', k: '🎨', a: ['kids', 'families'], c: 2, l: 21, tone: 'joy', ty: ['water', 'env', 'kerman'], w: 0, kpi: 'تعداد آثار؛ تعداد مدارس شرکت‌کننده' },
+            { t: 'بازدید دانش‌آموزان از تصفیه‌خانه با ایستگاه‌های عملی', k: '🏭', a: ['kids'], c: 2, l: 21, tone: 'joy', ty: ['water', 'env', 'kerman'], w: 1, kpi: 'تعداد دانش‌آموز؛ نمره آزمون قبل و بعد' },
+            { t: 'ست «حسابدار آب»: ظرف مدرج، کارت آزمون نشتی و QR', k: '🎁', a: ['families', 'kids'], c: 3, l: 30, tone: 'joy', ty: ['water', 'env'], w: 1, kpi: 'تعداد ست توزیع‌شده؛ درصد خانوار انجام‌دهنده آزمون' },
+            { t: 'پویش هشتگ‌دار «سه کار ساده برای آب»', k: '📣', a: ['youth', 'all'], c: 2, l: 14, tone: 'joy', ty: ['water', 'env', 'national', 'kerman'], w: 1, kpi: 'تعداد پست مشارکتی؛ دسترسی هشتگ' },
+            { t: 'کارت تبریک و یادبود همکاران با متن تاییدشده', k: '💌', a: ['staff'], c: 1, l: 5, tone: 'joy', ty: ['national', 'pr', 'niro'], w: 0, kpi: 'رضایت همکاران (نظرسنجی کوتاه)' },
+            { t: 'بازدید خبرنگاران از تصفیه‌خانه و گزارش میدانی', k: '📰', a: ['media'], c: 2, l: 14, tone: 'any', ty: ['water', 'pr', 'env', 'kerman'], w: 0, kpi: 'تعداد خبر و گزارش منتشرشده' },
+            { t: 'پادکست یا لایو با کارشناس محیط زیست', k: '🎧', a: ['youth', 'media'], c: 1, l: 10, tone: 'any', ty: ['env', 'water'], w: 0, kpi: 'تعداد شنونده؛ ماندگاری تماشا' },
+            { t: 'اطلاع‌رسانی آمادگی ایام تعطیل: اکیپ‌های واکنش و شماره ۱۲۲', k: '📱', a: ['all', 'families'], c: 1, l: 2, tone: 'any', ty: ['national'], w: 0, kpi: 'دسترسی پیام؛ کاهش تماس‌های بی‌پاسخ' },
+            { t: 'ایستگاه آب سالم با ظرف قابل‌شستشو و پیام کوتاه صرفه‌جویی', k: '🚰', a: ['all', 'families'], c: 2, l: 7, tone: 'solemn', ty: ['national'], w: 1, kpi: 'تعداد ایستگاه؛ گزارش بازرسی بهداشتی (کلر باقیمانده)' },
+            { t: 'پست تصویری محترمانه با متن تاییدشده دفتر فرهنگی', k: '🕯', a: ['all', 'media'], c: 1, l: 3, tone: 'solemn', ty: ['national'], w: 0, kpi: 'تایید دفتر فرهنگی پیش از انتشار؛ دسترسی' }        ,
+            { t: 'گزارش مقایسه‌ای مصرف خانگی (کم / متوسط / پرمصرف)', k: '🧾', cat: 'فنی و داده', a: ['families'], c: 2, l: 60, tone: 'any', ty: ['water', 'pr', 'kerman'], w: 1, m: 'percap', kpi: 'کاهش میانگین مصرف گروه آزمایشی نسبت به شاهد (قرعه‌کشی تصادفی ۵۰/۵۰ مشترکین)',
+              src: 'Home Water Report — WaterSmart / EBMUD، آمریکا: کاهش معمول ۲ تا ۵٪ در مطالعات تصادفی؛ مقایسه ساده برای کم‌مصرف‌ها اثر معکوس دارد.',
+              loc: 'در پیامک بله/قبض: «مصرف شما در برابر خانه‌های مشابه همسایه». برای کم‌مصرف‌ها فقط برچسب تشویقی «عالی» نشان داده شود تا مصرفشان بالا نرود.',
+              tech: 'داده لازم: مصرف دوره‌ای هر اشتراک + گروه‌بندی بر پایه تعداد افراد/متراژ. سرانه امروز (نمونه): {pc} لیتر.' },
+            { t: 'نقشه قدردانی آب محله‌ها (سبز = پایبند به هدف)', k: '🗺', cat: 'پویش', a: ['all', 'youth'], c: 3, l: 45, tone: 'joy', ty: ['water', 'kerman', 'env'], w: 1, m: 'percap', kpi: 'سهم محله‌های سبز؛ بازدید نقشه؛ روند هفتگی سرانه هر محله',
+              src: 'Cape Town Water Map، آفریقای جنوبی (۱۵ ژانویه ۲۰۱۸): طراحی بر پایه شناسایی رفتار خوب، نه شرمنده‌کردن پرمصرف‌ها.',
+              loc: 'نمایش در سطح محله (نه اشتراک) برای حفظ حریم خصوصی؛ نشان «محله‌ی صرفه‌جو» با گواهی دیجیتال برای شورایاری و مدارس.',
+              tech: 'داده لازم: مصرف تجمیعی هر ناحیه/پارسل. آستانه سبز = هدف سرانه استان؛ بازه به‌روزرسانی هفتگی.' },
+            { t: 'شمارش معکوس ذخایر با هدف عددی روشن (الهام از «روز صفر»)', k: '⏳', cat: 'پویش', a: ['all', 'media'], c: 2, l: 10, tone: 'any', ty: ['water', 'env', 'kerman'], w: 1, m: 'reserve', gate: 'reserve', kpi: 'رسیدن به هدف سرانه اعلام‌شده؛ اعتماد به منبع (نظرسنجی کوتاه)',
+              src: 'Cape Town Day Zero، ۲۰۱۸: هدف عددی مشخص (۵۰ لیتر)، تاریخ بحران که مرتب به‌روز می‌شد و اتکا بر اعتبار شهرداری به‌عنوان منبع اطلاعات.',
+              loc: 'فقط با مجوز مدیریت و داده واقعی ذخایر منتشر شود؛ بدون اغراق. وضعیت فعلی (نمونه): ذخایر {rs}٪؛ هدف عددی و تاریخ هر هفته به‌روز شود.',
+              tech: 'داده لازم: سطح ذخایر + دبی برداشت. نمایش: نوار ذخایر و «روز تقریبی» با بازه عدم‌قطعیت.' },
+            { t: 'چالش ده‌لیتر: «روزی ۱۰ لیتر کمتر، با یک کار مشخص»', k: '🔟', cat: 'پویش', a: ['families', 'youth', 'all'], c: 1, l: 14, tone: 'joy', ty: ['water', 'env', 'national', 'kerman'], w: 1, m: 'percap', kpi: 'تعداد متعهدشدگان؛ تغییر سرانه محله‌های پرمشارکت نسبت به شاهد',
+              src: '10-Litre Challenge — PUB سنگاپور (۲۰۰۶): درخواست کوچک و عددی از هر نفر، همراه برچسب بهره‌وری لوازم.',
+              loc: 'هر هفته یک کار مشخص (بستن شیر هنگام مسواک، آزمون نشتی کنتور…) با کارت امضای تعهد خانوادگی در مدرسه.',
+              tech: 'اندازه‌گیری: مقایسه سرانه محله‌های شرکت‌کننده و غیرشرکت‌کننده؛ سرانه فعلی (نمونه) {pc}.' },
+            { t: 'دوش هوشمند با نمایشگر مصرف لحظه‌ای (آزمایشی ۵۰ خانه)', k: '🚿', cat: 'فنی و داده', a: ['families'], c: 3, l: 60, tone: 'any', ty: ['water', 'niro', 'pr'], w: 1, m: 'percap', kpi: 'لیتر صرفه‌جویی‌شده به‌ازای نفر در روز در برابر خانه‌های شاهد',
+              src: 'Smart Shower — PUB سنگاپور: بازخورد لحظه‌ای مصرف دوش حدود ۵ لیتر در نفر در روز صرفه‌جویی ایجاد کرد.',
+              loc: 'پایلوت کوچک با دانشگاه/شرکت دانش‌بنیان؛ دستگاه ارزان دبی‌سنج، ثبت نتایج برای ارائه علمی.',
+              tech: 'طرح: ۵۰ خانه آزمایشی + ۵۰ شاهد، ۸ هفته؛ شاخص اصلی: L/نفر/روز.' },
+            { t: 'پویش «فقط سه تا» برای توالت: پسماند و دستمال مرطوب را در سطل بریزیم', k: '🧻', cat: 'پویش', a: ['families', 'kids', 'all'], c: 2, l: 30, tone: 'any', ty: ['water', 'env', 'pr', 'kerman'], w: 0, m: 'calls', kpi: 'انسداد شبکه فاضلاب در ماه به‌ازای هر کیلومتر؛ سهم دستمال در مواد انسدادی (نمونه‌برداری)',
+              src: 'Bin the Wipe — Northumbrian Water / Water UK: کاهش ۵۲٪ انسداد و ۶۴٪ سیلاب خانگی در نقاط هدف؛ در محله‌های پرمخاطره اثر ۴۸٪ در برابر ۲۱٪ کل.',
+              loc: 'ابتدا نقشه‌ی نقاط پرانسداد؛ پیام در همان محله‌ها (سطل‌گذاری در سرویس‌های عمومی، برچسب پشت در). پیام بدون لوگو برای تاثیر بیشتر.',
+              tech: 'داده لازم: سوابق لایروبی هر ناحیه. تماس‌های مردمی (نمونه) را به نقشه گره بزنید و ۳ محله اول را هدف بگیرید.' },
+            { t: 'پویش روغن و چربی آشپزخانه: جمع‌آوری به‌جای ریختن در سینک', k: '🛢', cat: 'پویش', a: ['families', 'org'], c: 2, l: 30, tone: 'any', ty: ['water', 'env', 'kerman', 'pr'], w: 0, m: 'calls', kpi: 'تعداد انسداد ناشی از چربی؛ لیتر روغن جمع‌آوری‌شده؛ تعداد رستوران همکار',
+              src: 'Thames Water: ۱۴٬۸۱۰ انسداد ناشی از چربی و روغن فقط در یک سال؛ پویش همراه با ظرف جمع‌آوری.',
+              loc: 'همکاری با اصناف رستوران و شیرینی‌پزی؛ بسته ظرف دربسته و نقطه‌ی تحویل روغن برای تبدیل به سوخت زیستی.',
+              tech: 'داده لازم: فهرست رستوران‌های ناحیه‌های پرانسداد؛ بازرسی تله چربی.' },
+            { t: 'چالش ده‌درصد برای ادارات، هتل‌ها و دانشگاه‌ها با تابلوی افتخار', k: '🏢', cat: 'فنی و داده', a: ['org', 'media'], c: 2, l: 30, tone: 'any', ty: ['water', 'pr', 'env', 'kerman'], w: 1, m: 'percap', kpi: 'درصد سازمان‌هایی که ۱۰٪ کاهش دادند (هدف: ۶۰٪ شرکت‌کنندگان)',
+              src: '10% Challenge — PUB سنگاپور: از ۳۴۲ سازمانِ دارای برنامه، ۲۰۴ مورد به ۱۰٪ کاهش رسیدند.',
+              loc: 'برنامه مدیریت مصرف آب سازمان + کنتور اختصاصی؛ گواهی روابط‌عمومی و نمایش در تابلوی افتخار آبفای استان.',
+              tech: 'داده لازم: مصرف ماهانه هر سازمان؛ شاخص سرانه ساختمان (L/نفر/روز).' },
+            { t: 'لیگ مدارس: شاخص «لیتر به‌ازای هر دانش‌آموز در روز»', k: '🏫', cat: 'آموزش', a: ['kids'], c: 2, l: 45, tone: 'joy', ty: ['water', 'env', 'kerman'], w: 1, m: 'percap', kpi: 'کاهش L/دانش‌آموز/روز؛ تعداد مدرسه شرکت‌کننده؛ نمره آزمون آگاهی',
+              src: 'جوایز بهره‌وری مدارس — PUB سنگاپور: مدارس با شاخص لیتر به‌ازای هر نفر رتبه‌بندی می‌شوند.',
+              loc: 'کنتور هر مدرسه خوانده می‌شود؛ جدول هفتگی در اتاق مدیر؛ جایزه: نمایشگاه علمی/بازدید تصفیه‌خانه.',
+              tech: 'محاسبه: (مصرف دوره ÷ (تعداد دانش‌آموز × روز کلاسی)). زمینه: سرانه استان (نمونه) {pc}.' },
+            { t: 'گزارش شفافیت ماهانه: آب تولیدشده در برابر آب فروخته‌شده', k: '🔍', cat: 'رسانه', a: ['media', 'all'], c: 1, l: 14, tone: 'any', ty: ['water', 'pr', 'kerman', 'niro'], w: 1, m: 'percap', kpi: 'تعداد ارجاع رسانه‌ها؛ اعتماد عمومی (نظرسنجی کوتاه)',
+              src: 'درس کیپ‌تاون: اعتبار شهرداری به‌عنوان منبع داده، شرط موفقیت پویش بود. PUB سنگاپور آب بدون درآمد را به حدود ۵٪ رسانده و علنی گزارش می‌کند.',
+              loc: 'نمودار ساده ماهانه + توضیح «چرا این عدد»؛ بدون واژه‌های تخصصی.',
+              tech: 'داده لازم: حجم تولید و فروش. فقط داده تاییدشده منتشر شود.' }
+        ];
+
+        function score(idea, ev, days, aud, bud, sim) {
+            if (idea.c > bud) return null;
+            if (idea.gate === 'reserve' && sim.reserve >= 45) return null;
+            const solemn = SOLEMN.test(ev.text || '');
+            if ((solemn && idea.tone === 'joy') || (!solemn && idea.tone === 'solemn')) return null;
+            let s = 0; const why = [], warn = [];
+            if (idea.ty.includes(ev.type)) { s += 3; why.push('متناسب با نوع رویداد'); }
+            if (aud === 'all') s += 1; else if (idea.a.includes(aud)) { s += 3; why.push('مناسب مخاطب انتخابی'); } else s -= 2;
+            if (solemn && idea.tone === 'solemn') { s += 4; why.push('رعایت حساسیت مناسبت سوگ'); }
+            if (idea.c < bud) s += 0.5;
+            if (days >= idea.l) { s += 1; why.push('زمان کافی'); } else { s -= 2; warn.push('زمان تا رویداد کمتر از ' + toPersianDigits(idea.l) + ' روز لازم است'); }
+            if (idea.w && isHot(sim)) { s += 3; why.push('هشدار داده نمونه: ' + (sim.percap >= 215 ? 'مصرف سرانه بالا' : 'ذخایر کم')); }
+            if (idea.m === 'percap' && sim.percap >= 215) { s += 2; why.push('داده نمونه: سرانه ' + toPersianDigits(sim.percap) + ' لیتر، بالاتر از آستانه'); }
+            if (idea.m === 'reserve' && sim.reserve < 45) { s += 4; why.push('داده نمونه: ذخایر ' + toPersianDigits(sim.reserve) + '٪، زیر آستانه'); }
+            if (idea.m === 'calls' && sim.calls > 70) { s += 3; why.push('داده نمونه: تماس‌های مردمی بالا'); }
+            return { idea, s: Math.max(0, Math.round(s * 10) / 10), why, warn };
+        }
+
+        const fill = (t, sim, x) => String(t).replace(/\{pc\}/g, toPersianDigits(sim.percap)).replace(/\{rs\}/g, toPersianDigits(sim.reserve)).replace(/\{ev\}/g, x.ev.text);
+        function listEvents() {
+            const out = [], a = t0();
+            for (let i = a; i < Math.min(a + 75, YD); i++) { const f = fromIndex(i); getEventsForDay(f.m, f.d).forEach(ev => out.push({ i, f, ev })); }
+            return out;
+        }
+
+        let list = [];
+        const $ = (id) => document.getElementById(id);
+
+        function renderData(sim) {
+            const box = $('engData'); box.innerHTML = '';
+            [['مصرف سرانه (لیتر/نفر/روز)', sim.percap, sim.percap >= 215, Math.min(100, sim.percap / 3)],
+             ['ذخایر آبی (٪)', sim.reserve, sim.reserve < 45, sim.reserve],
+             ['تماس‌های مردمی (شاخص)', sim.calls, sim.calls > 70, Math.min(100, sim.calls)]].forEach(r => {
+                const t = el('div', 'eng-tile' + (r[2] ? ' hot' : ''));
+                t.appendChild(el('small', null, r[0])); t.appendChild(el('b', null, toPersianDigits(r[1])));
+                const bar = el('div', 'eng-bar2'); const fill = el('i'); fill.style.width = r[3] + '%'; bar.appendChild(fill); t.appendChild(bar);
+                box.appendChild(t);
+            });
+            const tg = el('div', 'eng-tile'); tg.appendChild(el('small', null, 'منبع داده')); tg.appendChild(el('span', 'eng-tag', SimAdapter.label)); box.appendChild(tg);
+        }
+
+        function run() {
+            list = listEvents();
+            const sel = $('engEv'), keep = sel.value;
+            if (sel.options.length !== list.length) {
+                sel.innerHTML = '';
+                list.forEach((x, n) => { const o = el('option', null, fmt(x.f) + ' — ' + (x.ev.u ? '⚠ ' : '') + x.ev.text); o.value = n; sel.appendChild(o); });
+                if (keep && list[keep]) sel.value = keep;
+            }
+            const sim = SimAdapter.read(t0(), $('engSc').value);
+            renderData(sim);
+            const res = $('engRes'); res.innerHTML = ''; $('engPlan').innerHTML = '';
+            const x = list[+sel.value];
+            if (!x) { res.appendChild(el('p', 'edu-intro', 'رویدادی در ۷۵ روز آینده ثبت نشده است.')); return; }
+            const days = x.i - t0();
+            const ranked = IDEAS.map(id => score(id, x.ev, days, $('engAud').value, +$('engBud').value, sim)).filter(Boolean).filter(r => !$('engCat').value || (r.idea.cat || 'پویش') === $('engCat').value).sort((a, b) => b.s - a.s).slice(0, 6);
+            res.appendChild(el('p', 'eng-kpi', 'فاصله تا رویداد: ' + toPersianDigits(days) + ' روز' + (SOLEMN.test(x.ev.text) ? ' — مناسبت سوگ: ایده‌های شاد و تبلیغاتی حذف شد' : '')));
+            ranked.forEach(r => {
+                const c = el('div', 'eng-card'), h = el('h4', null, r.idea.k + ' ' + r.idea.t);
+                h.appendChild(el('span', 'eng-score', 'امتیاز ' + toPersianDigits(r.s)));
+                c.appendChild(h);
+                const chips = el('div', 'eng-chips');
+                r.why.forEach(w => chips.appendChild(el('span', 'eng-chip' + (w.indexOf('هشدار') === 0 ? ' hot' : ''), w)));
+                r.warn.forEach(w => chips.appendChild(el('span', 'eng-chip warn', '⚠ ' + w)));
+                c.appendChild(chips);
+                c.appendChild(el('div', 'eng-kpi', 'شاخص سنجش: ' + r.idea.kpi));
+                if (r.idea.src) { const dt = el('details', 'eng-kpi'), sm = el('summary', null, '🌍 نمونه خارجی، بومی‌سازی و جزئیات فنی'); dt.appendChild(sm);
+                    [['الهام', r.idea.src], ['بومی‌سازی', r.idea.loc], ['فنی', r.idea.tech]].forEach(p => { const d = el('div', 'db-li'); d.textContent = p[0] + ': ' + fill(p[1], sim, x); dt.appendChild(d); }); c.appendChild(dt); }
+                const b = el('button', 'btn btn-sm', 'برنامه‌ریزی معکوس'); b.type = 'button';
+                b.addEventListener('click', () => plan(r.idea, x));
+                c.appendChild(b); res.appendChild(c);
+            });
+        }
+
+        function plan(idea, x) {
+            const L = idea.l, T = t0();
+            const steps = [[-L, 'تعریف ایده و تایید مدیر روابط عمومی'], [-Math.round(L * .6), 'تولید محتوا و هماهنگی واحدهای مرتبط'], [-Math.max(1, Math.round(L * .2)), 'تایید نهایی متن و طرح'], [0, 'اجرا / انتشار'], [3, 'گزارش و سنجش شاخص']];
+            const box = $('engPlan'); box.innerHTML = '';
+            const wrap = el('div', 'eng-plan'); wrap.appendChild(el('h4', null, 'برنامه اجرا: ' + idea.t));
+            const real = [];
+            steps.forEach(s => {
+                const idx = x.i + s[0], f = fromIndex(idx), row = el('div', 'eng-step' + (idx < T ? ' past' : ''));
+                const wd = f.yr === 0 ? WEEKDAYS[((idx % 7) + 7) % 7] : '';
+                row.appendChild(el('b', null, (wd ? wd + ' ' : '') + fmt(f)));
+                row.appendChild(el('span', null, s[1]));
+                if (idx < T) row.appendChild(el('em', null, 'گذشته است، فشرده‌سازی لازم'));
+                else if (f.yr === 0) {
+                    const hol = wd === 'جمعه' || getEventsForDay(f.m, f.d).some(e => /تعطیل/.test(e.text));
+                    if (hol) row.appendChild(el('em', null, '⚠ تعطیل؛ جابجا کنید'));
+                }
+                wrap.appendChild(row);
+                if (f.yr === 0 && idx >= T) real.push({ f, title: s[1] });
+            });
+            const add = el('button', 'btn', '➕ افزودن مراحل به تقویم'); add.type = 'button'; add.style.marginTop = '12px';
+            const msg = el('span', 'eng-kpi'); msg.style.marginRight = '10px';
+            add.addEventListener('click', () => {
+                let n = 0; const short = idea.t.split(' (')[0].slice(0, 36);
+                real.forEach(r => {
+                    const key = r.f.m + '-' + r.f.d, text = '📌 ' + short + ' — ' + r.title;
+                    if (!events[key]) events[key] = [];
+                    if (events[key].some(e => e.text === text)) return;
+                    events[key].push({ text, type: 'pr', tasks: [], confirmed: false }); n++;
+                });
+                saveEvents(); renderCalendar(); msg.textContent = toPersianDigits(n) + ' مرحله به تقویم اضافه شد.';
+            });
+            wrap.appendChild(add); wrap.appendChild(msg); box.appendChild(wrap);
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        ['engEv', 'engAud', 'engBud', 'engSc', 'engCat'].forEach(id => $(id).addEventListener('change', run));
+        showTab = function (name) {
+            const map = { calendar: 'calendarPanel', edu: 'eduPanel', engine: 'engPanel' };
+            Object.keys(map).forEach(k => { $(map[k]).hidden = k !== name; });
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+            if (name === 'engine') run();
+        };
+    })();
+
+
+    /* ═══════════════ فاز ۲: پیکربندی سازمان + اطلاع‌رسانی قطعی/بحران ═══════════════ */
+    (function () {
+        const $ = (id) => document.getElementById(id);
+        const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+        const KEY = 'abfa_org_v1';
+        const DEF = { name: 'آبفای استان کرمان', hot: '۱۲۲', sig: 'روابط عمومی آبفای استان کرمان' };
+        let org = Object.assign({}, DEF);
+        try { org = Object.assign(org, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+        const pd = (n) => toPersianDigits(n);
+        const di = (m, d) => { let s = 0; for (let i = 0; i < m; i++) s += MONTHS[i].days; return s + d - 1; };
+        const fi = (i) => { let m = 0; i = ((i % 365) + 365) % 365; while (i >= MONTHS[m].days) { i -= MONTHS[m].days; m++; } return { m, d: i + 1, idx: 0 }; };
+        const base = () => (TODAY && TODAY.y === 1405) ? di(TODAY.m, TODAY.d) : 0;
+        const dayLabel = (off) => { const i = base() + off, f = fi(i); return WEEKDAYS[((i % 7) + 7) % 7] + ' ' + pd(f.d) + ' ' + MONTHS[f.m].name; };
+
+        function applyOrg() {
+            const sp = document.querySelector('h1 span'); if (sp) sp.textContent = org.name;
+            document.title = 'تقویم محتوایی ۱۴۰۵ ' + org.name;
+            [['orgName', 'name'], ['orgHot', 'hot'], ['orgSig', 'sig']].forEach(p => { if ($(p[0]) && $(p[0]) !== document.activeElement) $(p[0]).value = org[p[1]]; });
+        }
+        const hhmm = (t, plus) => { const a = t.split(':'), mins = (+a[0] * 60 + +a[1] + plus * 60) % 1440; return pd(String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0')); };
+
+        function build() {
+            const ty = $('crType').value, area = $('crArea').value.trim() || '[محدوده]', why = $('crWhy').value.trim() || '[علت]';
+            const off = +$('crDay').value, dur = +$('crDur').value || 1, t = $('crT').value || '09:00';
+            const day = dayLabel(off), s = hhmm(t, 0), e = hhmm(t, dur), adv = $('crAdv').value.trim();
+            const hot = 'ارتباط مردمی: ' + org.hot, sg = org.sig, res = [], warn = [];
+            let sms, long;
+            if (ty === 'plan') {
+                sms = org.name + ': به‌دلیل ' + why + '، آب ' + area + ' ' + day + ' از ساعت ' + s + ' تا ' + e + ' قطع می‌شود. پوزش می‌خواهیم. ' + hot;
+                long = 'مشترکان گرامی در ' + area + '، آب این محدوده ' + day + ' از ساعت ' + s + ' تا ' + e + ' به‌دلیل ' + why + ' قطع خواهد شد. لطفاً پیش از این زمان ذخیره آب ضروری را تامین کنید. از صبر و همراهی شما سپاسگزاریم.\n' + hot + '\n' + sg;
+            } else if (ty === 'inc') {
+                sms = org.name + ': به‌دلیل ' + why + '، آب ' + area + ' قطع شده است. اکیپ‌های عملیاتی در محل هستند؛ زمان تقریبی وصل ساعت ' + e + '. پوزش می‌خواهیم. ' + hot;
+                long = 'مشترکان گرامی در ' + area + '، به‌دلیل ' + why + ' آب این محدوده قطع شده است. اکیپ‌های عملیاتی در حال رفع مشکل‌اند و زمان تقریبی وصل مجدد ساعت ' + e + ' اعلام می‌شود؛ هر تغییری همین‌جا به‌روز می‌شود.\n' + hot + '\n' + sg;
+                warn.push('زمان وصل را از واحد بهره‌برداری بگیرید، نه حدس');
+            } else if (ty === 'prs') {
+                sms = org.name + ': به‌دلیل ' + why + '، فشار آب ' + area + ' ' + day + ' از ساعت ' + s + ' تا ' + e + ' کاهش می‌یابد. پوزش می‌خواهیم. ' + hot;
+                long = 'مشترکان گرامی در ' + area + '، ' + day + ' از ساعت ' + s + ' تا ' + e + ' به‌دلیل ' + why + ' ممکن است فشار آب کم شود. برای واحدهای طبقات بالا ذخیره کوتاه‌مدت پیشنهاد می‌شود.\n' + hot + '\n' + sg;
+            } else {
+                if (!adv) warn.push('توصیه بهداشتی خالی است؛ بدون متن مصوب واحد کنترل کیفیت منتشر نکنید');
+                sms = org.name + ': درباره کیفیت آب ' + area + ' ' + (adv || '[توصیه مصوب]') + ' ' + hot;
+                long = 'مشترکان گرامی در ' + area + '، ' + (adv || '[توصیه بهداشتی مصوب واحد کنترل کیفیت]') + '\nاطلاعیه بعدی پس از نتیجه آزمایش‌ها همین‌جا منتشر می‌شود.\n' + hot + '\n' + sg;
+            }
+            return [['📱 پیامک (هر ۷۰ نویسه یک بخش)', sms, 1], ['💬 بله / تلگرام / واتساپ', '💧 ' + long, 0], ['📸 اینستاگرام', '💧 اطلاعیه ' + org.name + '\n\n' + long + '\n\n#آبفا #' + org.name.replace(/\s+/g, '_'), 0], ['📰 خبر رسمی (برای رسانه‌ها)', 'به گزارش روابط عمومی ' + org.name + '؛ ' + long.split('\n')[0] + '\nدر صورت نیاز با شماره ' + org.hot + ' تماس بگیرید.', 0]].map(r => ({ title: r[0], text: r[1], sms: r[2] })).concat([{ warn }]);
+        }
+
+        function render() {
+            const out = $('crOut'); out.innerHTML = '';
+            const items = build(), warn = items.pop().warn;
+            warn.forEach(w => out.appendChild(el('div', 'eng-chip warn', '⚠ ' + w)));
+            items.forEach(it => {
+                const c = el('div', 'cr-out'), h = el('h4', null, it.title);
+                const ta = el('textarea'); ta.value = it.text; ta.readOnly = true;
+                if (it.sms) { const n = it.text.length, parts = Math.ceil(n / 70); const cnt = el('span', 'cr-cnt' + (parts > 2 ? ' over' : ''), pd(n) + ' نویسه — ' + pd(parts) + ' بخش'); h.appendChild(cnt); }
+                const b = el('button', 'btn btn-sm btn-outline', 'کپی'); b.type = 'button';
+                b.addEventListener('click', () => { ta.select(); try { navigator.clipboard.writeText(it.text); } catch (e) { document.execCommand('copy'); } b.textContent = 'کپی شد ✓'; setTimeout(() => b.textContent = 'کپی', 1500); });
+                c.appendChild(h); c.appendChild(ta); c.appendChild(b); out.appendChild(c);
+            });
+            const ck = el('div', 'cr-out cr-chk'); ck.appendChild(el('h4', null, '✅ چک‌لیست تایید پیش از انتشار'));
+            ['نام محله‌ها و محدوده را واحد بهره‌برداری تایید کرده است', 'ساعت شروع و پایان با برنامه عملیات یکی است', 'متن را مدیر روابط عمومی تایید کرده است', 'شماره ارتباط مردمی درست و پاسخگو است'].forEach(t => { const l = el('label'); const i = el('input'); i.type = 'checkbox'; l.appendChild(i); l.appendChild(el('span', null, t)); ck.appendChild(l); });
+            out.appendChild(ck);
+        }
+
+        const dsel = $('crDay');
+        [0, 1, 2, 3].forEach(o => { const op = el('option', null, (o === 0 ? 'امروز — ' : o === 1 ? 'فردا — ' : '') + dayLabel(o)); op.value = o; dsel.appendChild(op); });
+        [['orgName', 'name'], ['orgHot', 'hot'], ['orgSig', 'sig']].forEach(p => $(p[0]).addEventListener('input', () => { org[p[1]] = $(p[0]).value; try { localStorage.setItem(KEY, JSON.stringify(org)); } catch (e) {} applyOrg(); render(); }));
+        ['crType', 'crArea', 'crDay', 'crT', 'crDur', 'crWhy', 'crAdv'].forEach(id => $(id).addEventListener('input', render));
+        const prev = showTab;
+        showTab = function (name) {
+            $('crPanel').hidden = name !== 'crisis';
+            prev(name === 'crisis' ? '_' : name);
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+            if (name === 'crisis') render();
+        };
+        applyOrg();
+    })();
+
+
+    /* ═══════════════ فاز ۳: داشبورد + خروجی ICS/CSV/JSON ═══════════════ */
+    (function () {
+        const $ = (id) => document.getElementById(id);
+        const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+        const pd = (n) => toPersianDigits(n);
+        const TL = { national: 'مناسبت ملی و مذهبی', water: 'آب و فاضلاب', kerman: 'کرمان', pr: 'روابط عمومی', niro: 'نیرو و انرژی', env: 'محیط زیست و جهانی' };
+        const START = Date.UTC(2026, 2, 21, 12);                      // ۱ فروردین ۱۴۰۵ = ۲۱ مارس ۲۰۲۶ (راستی‌آزمایی‌شده)
+        const dIdx = (m, d) => { let s = 0; for (let i = 0; i < m; i++) s += MONTHS[i].days; return s + d - 1; };
+        const greg = (m, d) => new Date(START + dIdx(m, d) * 864e5);
+        const all = () => { const out = []; Object.keys(events).forEach(k => { const a = k.split('-'); events[k].forEach(ev => out.push({ m: +a[0], d: +a[1], ev })); }); return out.sort((x, y) => dIdx(x.m, x.d) - dIdx(y.m, y.d)); };
+        const isHol = (ev) => /تعطیل/.test(ev.text);
+        const today = () => (TODAY && TODAY.y === 1405) ? dIdx(TODAY.m, TODAY.d) : 0;
+
+        function download(name, mime, text) {
+            const b = new Blob([text], { type: mime }), a = document.createElement('a');
+            a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        }
+        const icsEsc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replace(/\r\n|\r|\n|\u2028|\u2029|\u0085/g, '\\n');   // همه‌ی خط‌جدیدها (CR و یونیکد) escape و نویسه‌های کنترلی حذف می‌شوند (تزریق خط در ICS)
+        const ymd = (d, plus) => { const x = new Date(d.getTime() + (plus || 0) * 864e5); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+
+        function toIcs() {
+            const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AbfaPR//Calendar 1405//FA', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc(document.title)];
+            all().forEach((x, n) => {
+                const g = greg(x.m, x.d), st = getEventTaskStats(x.ev);
+                const desc = [TL[x.ev.type] || '', x.ev.u ? 'تاریخ نیازمند تایید' : '', st.total ? 'وظایف: ' + st.done + '/' + st.total : ''].filter(Boolean).join(' | ');
+                L.push('BEGIN:VEVENT', 'UID:abfa1405-' + n + '-' + x.m + '-' + x.d + '@local', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+                    'DTSTART;VALUE=DATE:' + ymd(g), 'DTEND;VALUE=DATE:' + ymd(g, 1), 'SUMMARY:' + icsEsc(x.ev.text), 'DESCRIPTION:' + icsEsc(desc), 'END:VEVENT');
+            });
+            L.push('END:VCALENDAR');
+            return L.join('\r\n');
+        }
+        function toCsv() {
+            const q = (v) => { let t = String(v); if (/^\s*[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };   // مقابله با تزریق فرمول در Excel (CSV injection)
+            const rows = [['تاریخ شمسی', 'تاریخ میلادی', 'روز هفته', 'نوع', 'عنوان', 'وضعیت تاریخ', 'تایید نهایی', 'وظایف انجام‌شده', 'کل وظایف']];
+            all().forEach(x => { const st = getEventTaskStats(x.ev), g = greg(x.m, x.d);
+                rows.push([x.d + ' ' + MONTHS[x.m].name + ' ۱۴۰۵', g.toISOString().slice(0, 10), WEEKDAYS[dIdx(x.m, x.d) % 7], TL[x.ev.type] || x.ev.type, x.ev.text, x.ev.u ? 'نیازمند تایید' : 'تاییدشده', x.ev.confirmed ? 'بله' : 'خیر', st.done, st.total]); });
+            return '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
+        }
+
+        function bars(box, data, max) {
+            data.forEach(r => { const row = el('div', 'db-row'); row.appendChild(el('span', null, r[0]));
+                const b = el('div', 'db-bar'), i = el('i'); i.style.width = (max ? r[1] / max * 100 : 0) + '%'; b.appendChild(i); row.appendChild(b); row.appendChild(el('span', null, pd(r[1]))); box.appendChild(row); });
+        }
+
+        function render() {
+            const a = all(), T = today();
+            const planned = a.filter(x => (x.ev.tasks || []).length), conf = a.filter(x => x.ev.confirmed);
+            const tasks = a.reduce((s, x) => { const t = getEventTaskStats(x.ev); s.d += t.done; s.t += t.total; return s; }, { d: 0, t: 0 });
+            const gaps = a.filter(x => { const i = dIdx(x.m, x.d); return i >= T && i < T + 14 && !isHol(x.ev) && !(x.ev.tasks || []).length; });
+            const unv = a.filter(x => x.ev.u);
+            const k = $('dbKpi'); k.innerHTML = '';
+            [['کل رویدادها', pd(a.length)], ['دارای برنامه اجرایی', pd(planned.length)], ['تایید نهایی', pd(conf.length)],
+             ['وظایف انجام‌شده', tasks.t ? pd(Math.round(tasks.d / tasks.t * 100)) + '٪' : '—'], ['بدون برنامه، ۱۴ روز آینده', pd(gaps.length)], ['نیازمند راستی‌آزمایی', pd(unv.length)]].forEach((r, n) => {
+                const t = el('div', 'eng-tile' + ((n === 4 && gaps.length) || (n === 5 && unv.length) ? ' hot' : '')); t.appendChild(el('small', null, r[0])); t.appendChild(el('b', null, r[1])); k.appendChild(t); });
+            const ty = $('dbTypes'); ty.innerHTML = '';
+            const cnt = {}; a.forEach(x => cnt[x.ev.type] = (cnt[x.ev.type] || 0) + 1);
+            const rows = Object.keys(cnt).map(t => [TL[t] || t, cnt[t]]).sort((x, y) => y[1] - x[1]);
+            bars(ty, rows, rows.length ? rows[0][1] : 0);
+            const mo = $('dbMonths'); mo.innerHTML = '';
+            const mc = MONTHS.map((_, i) => a.filter(x => x.m === i).length), mx = Math.max.apply(null, mc) || 1;
+            mc.forEach((v, i) => { const c = el('div', 'db-col'); c.appendChild(el('span', null, pd(v))); const b = el('i'); b.style.height = (v / mx * 80) + 'px'; c.appendChild(b); c.appendChild(el('span', null, MONTHS[i].name.slice(0, 4))); mo.appendChild(c); });
+            const g = $('dbGap'); g.innerHTML = '';
+            if (!gaps.length) g.appendChild(el('div', 'db-li', 'همه رویدادهای ۱۴ روز آینده برنامه دارند 👌'));
+            gaps.forEach(x => g.appendChild(el('div', 'db-li', pd(x.d) + ' ' + MONTHS[x.m].name + ' — ' + x.ev.text + '  ← در «موتور هوشمند» برایش برنامه بسازید')));
+            const u = $('dbUnv'); u.innerHTML = '';
+            if (!unv.length) u.appendChild(el('div', 'db-li', 'موردی نیست'));
+            unv.forEach(x => u.appendChild(el('div', 'db-li', pd(x.d) + ' ' + MONTHS[x.m].name + ' — ' + x.ev.text)));
+        }
+
+        const msg = (t) => { $('dbMsg').textContent = t; };
+        $('dbIcs').addEventListener('click', () => { download('abfa-1405.ics', 'text/calendar;charset=utf-8', toIcs()); msg('فایل ICS ساخته شد؛ در تقویم گوشی یا Outlook وارد کنید.'); });
+        $('dbCsv').addEventListener('click', () => { download('abfa-1405.csv', 'text/csv;charset=utf-8', toCsv()); msg('فایل CSV ساخته شد؛ با Excel باز می‌شود.'); });
+        $('dbJson').addEventListener('click', () => { download('abfa-backup.json', 'application/json', JSON.stringify(events)); msg('پشتیبان ذخیره شد.'); });
+        $('dbImp').addEventListener('change', (e) => {
+            const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+            r.onload = () => { try { const o = JSON.parse(r.result); if (typeof o !== 'object' || Array.isArray(o)) throw 0; Object.keys(o).forEach(k => { if (!/^\d+-\d+$/.test(k) || !Array.isArray(o[k])) throw 0; });
+                    events = o; migrateData(events); saveEvents(); renderCalendar(); render(); msg('پشتیبان بازیابی شد.'); } catch (x) { msg('فایل معتبر نیست؛ تغییری اعمال نشد.'); } };
+            r.readAsText(f);
+        });
+        const prev = showTab;
+        showTab = function (name) {
+            $('dbPanel').hidden = name !== 'dash';
+            prev(name === 'dash' ? '_' : name);
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+            if (name === 'dash') render();
+        };
+    })();
+
+    /* ═══════════════ INIT ═══════════════ */
+    const _baseRenderCalendar = renderCalendar;
+    renderCalendar = function () { _baseRenderCalendar(); renderUpcoming(); };
+    loadFromStorage();
+    loadEdu();
+    if (TODAY && TODAY.y === 1405) currentMonth = TODAY.m;
+    buildMonthButtons();
+    renderCalendar();
+    renderEdu();
+    showTab('calendar');
+</script>
+</body>
+</html>
